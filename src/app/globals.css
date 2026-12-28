@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5f3ee;
+    color: #000000;
+    font-size: 17px;
+    --font-serif: "Rozha One", Georgia, serif;
+    --font-sans: "Karma", "Segoe UI", Arial, sans-serif;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  html[lang="en"] {
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Segoe UI", Arial, system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display, .font-serif {
+    font-family: var(--font-serif);
+    line-height: 1.28;
+  }
+
+  p {
+    text-align: justify;
+  }
+
+  /* English में justify से बड़े gap कम आएँ, इसलिए लंबे शब्द टूटने दें */
+  html[lang="en"] p {
+    hyphens: manual;
+    text-wrap: pretty;
+    word-spacing: -0.04em;
+  }
+}
+
+.surface-ivory {
+  background-color: #f5f3ee;
+}
+
+.surface-cream {
+  background-color: #f6ece2;
+}
+
+.surface-tint {
+  background-color: #efeae1;
+}
+
+.sp-split-rule {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #e0262f 0%, #e0262f 50%, #12a150 50%, #12a150 100%);
+}
+
+.footer-crimson {
+  background:
+    radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(18, 161, 80, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, #4a0a10 0%, #6e0b12 50%, #3a070c 100%);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
