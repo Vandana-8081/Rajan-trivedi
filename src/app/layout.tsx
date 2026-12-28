@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { LAST_UPDATED } from "@/data/faq";
 import { siteConfig } from "@/data/siteConfig";
 import { getRequestLang, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/layout/Navbar";
@@ -16,7 +15,6 @@ export const metadata: Metadata = {
   keywords: siteConfig.seo.keywords,
   authors: [{ name: `Team ${SITE_NAME}`, url: SITE_URL }],
   publisher: `Team ${SITE_NAME}`,
-  other: { "article:modified_time": LAST_UPDATED },
   openGraph: {
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,

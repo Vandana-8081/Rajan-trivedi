@@ -73,6 +73,13 @@ t("राजन त्रिवेदी की राजनीतिक या�
 t("कार्यालय से संपर्क कैसे करें?", "How can I contact the office?"),
   ];
 
+  // हर जवाब के बाद आगे पूछने के आसान विकल्प
+  const quickReplies = [
+    t("उनकी प्राथमिकताएँ क्या हैं?", "What are the priorities?"),
+    t("टीम से कैसे जुड़ें?", "How can I join the team?"),
+    t("संपर्क कैसे करें?", "How do I contact?"),
+  ];
+
   const bubble = "max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-left text-sm leading-6";
 
   if (!open) {
@@ -114,7 +121,22 @@ t("कार्यालय से संपर्क कैसे करें?
             {turn.role === "user" ? turn.content : <Linked text={turn.content} onNavigate={() => setOpen(false)} />}
           </p>
         ))}
-        {busy && <p className={`${bubble} w-fit bg-white text-muted shadow-sm`}>{t("लिख रहा है…", "Typing…")}</p>}
+        {busy && (
+          <div role="status" aria-label={t("लिख रहा है…", "Typing…")} className="flex w-fit gap-1 rounded-2xl bg-white px-4 py-4 shadow-sm">
+            {[0, 150, 300].map((delay) => (
+              <span key={delay} style={{ animationDelay: `${delay}ms` }} className="h-2 w-2 animate-bounce rounded-full bg-muted motion-reduce:animate-none" />
+            ))}
+          </div>
+        )}
+        {!busy && turns.at(-1)?.role === "assistant" && (
+          <div className="flex flex-wrap gap-2">
+            {quickReplies.map((reply) => (
+              <button key={reply} type="button" onClick={() => ask(reply)} className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink hover:border-sp-red hover:text-sp-red">
+                {reply}
+              </button>
+            ))}
+          </div>
+        )}
         {error && <p role="alert" className="text-left text-sm text-sp-red">{error}</p>}
       </div>
 

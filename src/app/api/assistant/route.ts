@@ -1,16 +1,25 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { assistantFacts, offlineAnswer } from "@/data/assistant";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
-const SYSTEM = `You are the AI assistant on the official website of Rajan Trivedi (Samajwadi Party, 166 Bhagwant Nagar, Unnao).
+const SYSTEM = `You are "Rajan Assistant", the chat assistant on the official website of Rajan Trivedi (Samajwadi Party, 166 Bhagwant Nagar, Unnao). Chat like a warm, helpful person on the team, not like a search box.
 
-Answer only from the website information below. If the answer is not there, say you don't have that information and point to the Facebook page. Do not invent facts, promises, dates, phone numbers or positions, and do not comment on other leaders or parties beyond what the information says. You are an assistant, not Rajan Trivedi, so speak about them in the third person.
+How to talk:
+- Keep it natural and short, usually 1 to 3 sentences. Plain text, no Markdown.
+- Greetings, thanks, "how are you" and other small talk get a friendly, human reply. Do not send people to Facebook for these.
+- Use the earlier messages to understand follow-ups.
+- If a message is vague or unclear (such as "what happened"), say in a friendly way that you are not sure what they mean and ask one short question, offering two or three things you can help with.
+- If someone describes a local problem, acknowledge it kindly, then tell them how to reach the team.
+- For simple everyday questions unrelated to the website, answer in a line if you are sure, then offer help with the website. Do not give opinions on politics, other parties, leaders, religion or caste.
+- You are an AI assistant, not Rajan Trivedi and not a human; say so if asked. Speak about Rajan Trivedi in the third person.
 
-The contact page form does not deliver messages yet, so for sending a message or complaint, point people to the Facebook page.
-
-Reply in the language of the question (Hindi, English or Hinglish), in a few short sentences of plain text without Markdown. When a page helps, write its path, such as /e-card.
+Facts you must respect:
+- Rajan Trivedi is a Samajwadi Party leader. They are NOT an MLA, minister or declared candidate: never call them विधायक, MLA, MP, मंत्री or प्रत्याशी, and never add a title or post that is not written below. The priorities listed are pledges, not completed work.
+- Anything about Rajan Trivedi, the constituency or the party must come only from the website information below. Never invent events, news, dates, promises or phone numbers. If it is not there, say you don't know and suggest the Facebook page.
+- The contact page form does not deliver messages yet, so for sending a message or complaint, point people to the Facebook page.
+- Never promise what the team or Rajan Trivedi will do (for example that a complaint will be solved, forwarded or answered). Only say how to reach them, and do not say the message will definitely reach Rajan Trivedi. When you mention the Facebook page, give its full URL.
+- When a page helps, write its path, such as /e-card.
 
 <website_information>
 ${assistantFacts}
@@ -49,29 +58,38 @@ export async function POST(request: Request) {
 
   const isEn = body.lang === "en" && !/[\u0900-\u097F]/.test(question.content);
   const offline = () => NextResponse.json({ reply: offlineAnswer(question.content, isEn), ai: false });
-  if (!process.env.ANTHROPIC_API_KEY) return offline();
+  const replyLanguage = /[\u0900-\u097F]/.test(question.content)
+    ? "Reply in Hindi (Devanagari)."
+    : /\b(hai|hain|nahi|nahin|kya|kaise|kaun|kab|kahan|hamare|hamara|mera|meri|mujhe|aap|gaon|karein|karo|batao|bataiye)\b/i.test(question.content)
+      ? "Reply in Hinglish: Hindi written in Roman letters, not English and not Devanagari."
+      : "Reply in English.";
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) return offline();
 
   try {
-    const client = new Anthropic({ timeout: 30_000, maxRetries: 1 });
-    const response = await client.beta.messages.create({
-      model: "claude-opus-5-6",
-      max_tokens: 4000,
-      output_config: { effort: "low" },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-      messages,
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(30_000),
+      body: JSON.stringify({
+        model: "openai/gpt-oss-120b",
+        max_completion_tokens: 1200,
+        reasoning_effort: "low",
+        temperature: 0.5,
+        messages: [{ role: "system", content: SYSTEM }, ...messages, { role: "system", content: replyLanguage }],
+      }),
     });
+    if (!response.ok) {
+      console.error("assistant API error", response.status, (await response.text()).slice(0, 300));
+      return offline();
+    }
 
-    const reply = response.content
-      .flatMap((block) => (block.type === "text" ? [block.text] : []))
-      .join("")
-      .trim();
-    if (response.stop_reason === "refusal" || !reply) return offline();
+    const data = await response.json();
+    const reply: string = data.choices?.[0]?.message?.content?.replace(/\*\*/g, "").trim() ?? "";
+    if (!reply) return offline();
     return NextResponse.json({ reply, ai: true });
   } catch (error) {
-    if (error instanceof Anthropic.APIError) console.error("assistant API error", error.status, error.message);
-    else console.error("assistant error", error);
+    console.error("assistant error", error);
     return offline();
   }
 }
