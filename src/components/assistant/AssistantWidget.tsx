@@ -101,6 +101,7 @@ t("कार्यालय से संपर्क कैसे करें?
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} aria-label={t("सहायक से पूछें", "Ask assistant")} title={t("सहायक से पूछें", "Ask assistant")} className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[55] flex h-14 w-14 sm:h-[68px] sm:w-[68px] items-center justify-center rounded-full bg-sp-red text-white shadow-[0_10px_30px_rgba(224,38,47,0.35)] transition hover:scale-105 hover:bg-sp-red-dark motion-reduce:transition-none">
+        <span aria-hidden="true" className="bot-ring absolute inset-0 rounded-full border-2 border-sp-red" />
         <ChatBotIcon />
       </button>
     );

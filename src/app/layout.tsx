@@ -5,7 +5,7 @@ import { getRequestLang, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AssistantWidget from "@/components/assistant/AssistantWidget";
-import PageFaq from "@/components/seo/PageFaq";
+import PageSchema from "@/components/seo/PageSchema";
 import Hyphenation from "@/components/layout/Hyphenation";
 import { LanguageProvider } from "@/context/LanguageContext";
 
@@ -80,7 +80,7 @@ export default async function RootLayout({
           <Navbar />
           <main className="flex-1">
             {children}
-            <PageFaq />
+            <PageSchema />
           </main>
           <Footer />
           <AssistantWidget />
