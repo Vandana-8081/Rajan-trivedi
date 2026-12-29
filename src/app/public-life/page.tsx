@@ -196,9 +196,9 @@ export default function PublicLifePage() {
             </div>
           </Reveal>
           <div className="grid grid-cols-5 gap-3 lg:col-span-7 lg:gap-4">
-            <Photo src="/images/office-meeting-netaji.jpg" alt={t("कार्यकर्ताओं के साथ बैठक", "Meeting with party workers")} className="col-span-5 min-h-[260px] md:min-h-[390px]" />
-            <Photo src="/images/akhilesh-yadav-office.jpg" alt={t("श्री अखिलेश यादव जी के साथ", "With Shri Akhilesh Yadav")} className="col-span-3 min-h-[240px] md:min-h-[285px]" />
-            <Photo src="/images/journey/slide-7.jpg" position="object-[80%_30%]" alt={t("श्री शिवपाल सिंह यादव जी के साथ", "With Shri Shivpal Singh Yadav")} className="col-span-2 min-h-[240px] md:min-h-[285px]" />
+            <Photo src="/images/office-meeting-netaji.jpg" alt={t("कार्यकर्ताओं के साथ बैठक", "Meeting with party workers")} className="col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[390px]" />
+            <Photo src="/images/akhilesh-yadav-office.jpg" alt={t("श्री अखिलेश यादव जी के साथ", "With Shri Akhilesh Yadav")} className="col-span-5 aspect-[823/1000] md:col-span-3 md:aspect-auto md:min-h-[285px]" />
+            <Photo src="/images/journey/slide-7.jpg" position="object-center md:object-[80%_30%]" alt={t("श्री शिवपाल सिंह यादव जी के साथ", "With Shri Shivpal Singh Yadav")} className="col-span-5 aspect-[1000/892] md:col-span-2 md:aspect-auto md:min-h-[285px]" />
           </div>
         </div>
       </section>

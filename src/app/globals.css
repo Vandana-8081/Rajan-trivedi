@@ -71,10 +71,7 @@
 }
 
 .footer-crimson {
-  background:
-    radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 12% 88%, rgba(18, 161, 80, 0.14) 0%, transparent 45%),
-    linear-gradient(135deg, #4a0a10 0%, #6e0b12 50%, #3a070c 100%);
+  background: #4a0a10; /* same colour as the wave above the footer */
 }
 
 .no-scrollbar {

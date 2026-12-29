@@ -40,7 +40,7 @@ export default function Footer() {
         viewBox="0 0 1440 40"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-6 md:-top-9 block h-6 w-full md:h-9"
+        className="pointer-events-none absolute inset-x-0 -top-6 md:-top-9 block h-[calc(1.5rem+1px)] w-full md:h-[calc(2.25rem+1px)]"
       >
         <path d="M0 40V22C240 4 480 36 720 22S1200 6 1440 24V40Z" fill="#4a0a10" />
         <path
@@ -51,10 +51,10 @@ export default function Footer() {
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pb-5 border-b border-white/15">
           {/* Left Column (4 cols): Logo + Tagline + Social Icons */}
-          <div className="md:col-span-4 space-y-5">
+          <div className="md:col-span-4 space-y-3">
             <Link
               href="/"
               className="inline-block px-4 py-2.5 rounded-xl bg-white shadow-md"
@@ -114,10 +114,10 @@ export default function Footer() {
 
           {/* Middle Column (4 cols): Key Pages */}
           <div className="md:col-span-4">
-            <h3 className="mb-6 text-lg font-bold uppercase tracking-wide text-white">
+            <h3 className="mb-3 text-lg font-bold uppercase tracking-wide text-white">
               {isEn ? "Key Pages" : "प्रमुख पृष्ठ"}
             </h3>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-4 text-base">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-base">
               <li>
                 <Link href="/" className="text-white/80 hover:text-white transition-colors">
                   {isEn ? "Home" : "होम"}
@@ -147,10 +147,10 @@ export default function Footer() {
 
           {/* Right Column (4 cols): Contact */}
           <div className="md:col-span-4">
-            <h3 className="mb-6 text-lg font-bold uppercase tracking-wide text-white">
+            <h3 className="mb-3 text-lg font-bold uppercase tracking-wide text-white">
               {isEn ? "Contact" : "संपर्क"}
             </h3>
-            <ul className="space-y-4 text-base leading-7 text-white/85">
+            <ul className="space-y-2 text-base leading-7 text-white/85">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-5 h-5 text-sp-green shrink-0 mt-1" />
                 <span>
@@ -170,20 +170,20 @@ export default function Footer() {
               </li>
             </ul>
 
-            <div className="mt-6">
+            <div className="mt-4">
               <InstallApp />
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col items-start lg:items-center gap-4 text-xs text-white/75 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div className="pt-4 flex flex-col items-start lg:items-center gap-3 text-xs text-white/75 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <p>{isEn ? "© 2026 Rajan Trivedi. All rights reserved." : siteConfig.copyright}</p>
           <a
             href="https://praibadvisors.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="order-first lg:order-none self-center whitespace-nowrap inline-flex items-center gap-2 rounded-full border border-white/25 px-4 sm:px-5 py-2.5 transition-colors hover:bg-white/10"
+            className="order-first lg:order-none self-center whitespace-nowrap inline-flex items-center gap-2 rounded-full border border-white/25 px-4 sm:px-5 py-1.5 transition-colors hover:bg-white/10"
           >
             {isEn ? "Designed & Developed by" : "डिज़ाइन और विकास:"}
             <strong className="font-bold text-white">PRAIB Advisors</strong>

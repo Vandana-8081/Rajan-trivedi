@@ -10,7 +10,8 @@ export function useLoop(count: number, delay: number, pauseOnHover = true) {
   const [pos, setPos] = useState(count); // बीच वाली प्रति से शुरू
   const [animate, setAnimate] = useState(false);
   const [paused, setPaused] = useState(false);
-  const touchX = useRef(0);
+  const startX = useRef<number | null>(null);
+  const dragged = useRef(false);
   const reduced = usePrefersReducedMotion();
   const outside = pos < count || pos >= count * 2;
 
@@ -46,6 +47,18 @@ export function useLoop(count: number, delay: number, pauseOnHover = true) {
     return () => clearInterval(timer);
   }, [paused, reduced, delay, pos]);
 
+  // उँगली या माउस से खींचकर छोड़ने पर अगली / पिछली स्लाइड
+  const release = (e: React.PointerEvent) => {
+    if (startX.current === null) return;
+    const dx = e.clientX - startX.current;
+    startX.current = null;
+    if (Math.abs(dx) > 40) {
+      dragged.current = true;
+      move(dx < 0 ? 1 : -1);
+    }
+    if (e.pointerType !== "mouse" || !pauseOnHover) setPaused(false);
+  };
+
   const handlers = {
     ...(pauseOnHover && {
       onMouseEnter: () => setPaused(true),
@@ -53,15 +66,26 @@ export function useLoop(count: number, delay: number, pauseOnHover = true) {
       onFocus: () => setPaused(true),
       onBlur: () => setPaused(false),
     }),
-    onTouchStart: (e: React.TouchEvent) => {
-      touchX.current = e.touches[0].clientX;
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.button !== 0) return;
+      startX.current = e.clientX;
+      dragged.current = false;
       setPaused(true);
     },
-    onTouchEnd: (e: React.TouchEvent) => {
-      const dx = e.changedTouches[0].clientX - touchX.current;
-      if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1);
+    onPointerUp: release,
+    onPointerLeave: release,
+    onPointerCancel: () => {
+      startX.current = null;
       setPaused(false);
     },
+    // खींचने के बाद कार्ड का link न खुले
+    onClickCapture: (e: React.MouseEvent) => {
+      if (!dragged.current) return;
+      e.preventDefault();
+      e.stopPropagation();
+      dragged.current = false;
+    },
+    onDragStart: (e: React.DragEvent) => e.preventDefault(),
   };
 
   return { pos, animate, move, goTo, active: ((pos % count) + count) % count, handlers };
@@ -80,8 +104,29 @@ export function LoopTrack<T>({
   className: string;
 }) {
   const count = items.length;
+  const box = useRef<HTMLDivElement>(null);
+  const move = useRef(loop.move);
+  move.current = loop.move;
+
+  // Touchpad की आड़ी swipe
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let last = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); // इससे browser पिछले page पर नहीं जाता
+      const now = Date.now();
+      // एक swipe के लगातार आने वाले events से एक ही स्लाइड आगे बढ़े
+      if (Math.abs(e.deltaX) > 15 && now - last > 450) move.current(e.deltaX > 0 ? 1 : -1);
+      if (Math.abs(e.deltaX) > 15) last = now;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
   return (
-    <div className={`overflow-clip [--gap:0px] ${className}`} {...loop.handlers}>
+    <div ref={box} className={`cursor-grab touch-pan-y select-none overflow-clip active:cursor-grabbing [--gap:0px] ${className}`} {...loop.handlers}>
       <div
         className="flex h-full gap-[var(--gap)]"
         style={
