@@ -5,6 +5,7 @@ import { getRequestLang, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AssistantWidget from "@/components/assistant/AssistantWidget";
+import PageFaq from "@/components/seo/PageFaq";
 import Hyphenation from "@/components/layout/Hyphenation";
 import { LanguageProvider } from "@/context/LanguageContext";
 
@@ -28,11 +29,23 @@ export const metadata: Metadata = {
 };
 
 // Google को बताने के लिए कि यह वेबसाइट किस व्यक्ति की है
-const siteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: ["en", "hi"] };
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  inLanguage: ["en", "hi"],
+  about: { "@id": `${SITE_URL}/#person` },
+  publisher: { "@type": "Organization", name: `Team ${SITE_NAME}`, url: SITE_URL },
+};
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  description: "Samajwadi Party leader from Sasan village, Unnao, active in the 166 Bhagwant Nagar assembly constituency.",
+  knowsAbout: ["Agriculture and irrigation", "Youth and education", "Public health", "Rural development", "Social justice"],
   name: SITE_NAME,
   alternateName: "राजन त्रिवेदी",
   url: SITE_URL,
@@ -65,7 +78,10 @@ export default async function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, siteSchema]) }} />
         <LanguageProvider initialLang={lang}>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            {children}
+            <PageFaq />
+          </main>
           <Footer />
           <AssistantWidget />
           <Hyphenation />
