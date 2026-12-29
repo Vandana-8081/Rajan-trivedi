@@ -3,7 +3,7 @@
 const LIVE_URL = "https://rajan-trivedi.vercel.app";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? LIVE_URL : "http://localhost:3000")).replace(/\/+$/, "");
 export const SITE_NAME = "Rajan Trivedi";
-export const OG_IMAGE = { url: "/images/og-rajan-trivedi.jpg", width: 1200, height: 630, alt: "Rajan Trivedi, Samajwadi Party" };
+export const OG_IMAGE = { url: "/images/og-rajan-trivedi-v2.jpg", width: 1200, height: 630, alt: "Rajan Trivedi, Samajwadi Party" };
 
 export const PAGES = {
   "/": {
