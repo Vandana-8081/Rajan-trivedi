@@ -9,12 +9,13 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const navLabelsEn: Record<string, string> = {
   "/": "Home",
-  "/parichay": "About",
-  "/abhiyan": "Public Life",
+  "/about": "About",
+  "/public-life": "Public Life",
+   "/blogs": "Blogs",
   "/ideals": "Our Ideals",
-  "/vision-2027": "Vision 2027",
+   "/e-card": "E-Card",
+  // "/vision-2027": "Vision 2027",
   "/media": "Media",
-  "/e-card": "E-Card",
   "/team": "Join Team",
   "/contact": "Contact",
 };

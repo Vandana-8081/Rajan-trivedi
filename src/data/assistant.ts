@@ -13,8 +13,8 @@ export const assistantFacts = JSON.stringify({
   officeAddress: siteConfig.campOffice.address,
   emergencyHelplines: siteConfig.emergencyHelplines,
   pages: {
-    "/parichay": "परिचय / About",
-    "/abhiyan": "जनजीवन / Public life",
+    "/about": "परिचय / About",
+    "/public-life": "जनजीवन / Public life",
     "/ideals": "हमारे आदर्श / Our ideals",
     "/vision-2027": "विज़न 2027",
     "/media": "मीडिया",
@@ -70,8 +70,8 @@ const topics: { words: string[]; hi: string; en: string }[] = [
   },
   {
     words: ["राजन", "परिचय", "कौन", "rajan", "about", "who", "kaun", "parichay"],
-    hi: "राजन त्रिवेदी समाजवादी पार्टी के नेता हैं। वे उन्नाव ज़िले के ग्राम ससान के निवासी हैं, लखनऊ विश्वविद्यालय से जुड़े रहे हैं और 166 भगवंत नगर विधानसभा में सक्रिय हैं। विस्तार से: /parichay",
-    en: "Rajan Trivedi is a Samajwadi Party leader from Sasan village in Unnao, associated with Lucknow University and active in the 166 Bhagwant Nagar assembly constituency. More: /parichay",
+    hi: "राजन त्रिवेदी समाजवादी पार्टी के नेता हैं। वे उन्नाव ज़िले के ग्राम ससान के निवासी हैं, लखनऊ विश्वविद्यालय से जुड़े रहे हैं और 166 भगवंत नगर विधानसभा में सक्रिय हैं। विस्तार से: /about",
+    en: "Rajan Trivedi is a Samajwadi Party leader from Sasan village in Unnao, associated with Lucknow University and active in the 166 Bhagwant Nagar assembly constituency. More: /about",
   },
 ];
 
@@ -82,6 +82,6 @@ export function offlineAnswer(question: string, isEn: boolean) {
   const topic = topics.find((t) => t.words.some(has));
   if (topic) return isEn ? topic.en : topic.hi;
   return isEn
-    ? `I don't have that information. Please see /parichay or ask on Facebook: ${facebook}`
-    : `इसकी जानकारी मेरे पास नहीं है। /parichay देखें या Facebook पर पूछें: ${facebook}`;
+    ? "I don't have that information. Please see /about."
+    : "इसकी जानकारी मेरे पास नहीं है। कृपया /about देखें।";
 }

@@ -48,7 +48,7 @@ export default function TeamShowcase() {
 
       {photos.length > 0 && (
         <section className="border-b border-line bg-white py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionHeading center title={isEn ? "Team Activities" : "टीम की गतिविधियाँ"} />
             <div className="mt-10 grid grid-flow-dense auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:grid-cols-4">
               {photos.map((photo, i) => (

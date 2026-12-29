@@ -12,7 +12,7 @@ export default function JoinTeamSection() {
 
   return (
     <section className="surface-ivory py-20 sm:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-[2rem] bg-white border border-line shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-7 sm:p-12">
             <SectionHeading

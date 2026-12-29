@@ -1,16 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { ArrowRight, Landmark, MapPin, Megaphone, MessageCircleMore, Users } from "lucide-react";
 import { campaignsData } from "@/data/campaigns";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
-import DetailDialog, { Detail } from "@/components/abhiyan/DetailDialog";
-import { campaignsEn, routeStopsEn } from "@/components/abhiyan/content";
+import { campaignsEn } from "@/components/public-life/content";
 
-const wrap = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
-const heading = "text-left font-serif font-bold text-4xl sm:text-5xl lg:text-6xl !leading-[1.2] text-ink";
+const wrap = "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8";
+const heading = "text-left font-serif text-3xl sm:text-4xl lg:text-[2.75rem] !leading-[1.4] text-ink";
 const body = "leading-8 text-ink-soft";
 
 // पेज की हर फ़ोटो एक ही बार इस्तेमाल होती है
@@ -32,34 +30,12 @@ function Photo({ src, alt, caption, className, position = "object-[50%_30%]" }: 
   );
 }
 
-export default function AbhiyanPage() {
+export default function PublicLifePage() {
   const { lang } = useLanguage();
   const isEn = lang === "en";
   const t = (hi: string, en: string) => (isEn ? en : hi);
-  const [detail, setDetail] = useState<Detail | null>(null);
-
-  const area = t("भगवंत नगर", "Bhagwant Nagar");
-  const lucknow = t("लखनऊ", "Lucknow");
-
-  const campaign = (id: string, place?: string): Detail => {
-    const item = campaignsData.campaigns.find((c) => c.id === id)!;
-    const en = isEn ? campaignsEn[id] : undefined;
-    const route = item.routeStops && (isEn ? routeStopsEn : item.routeStops);
-    return {
-      image: item.image,
-      place,
-      tag: en?.tag ?? item.tag,
-      date: en?.date ?? item.date,
-      lead: en?.lead ?? item.lead,
-      title: en?.title ?? item.title.replace(/^\d+\.\s*/, ""),
-      summary: en?.summary ?? item.summary,
-      points: route ? route.map((stop) => `${stop.time} · ${stop.place}`) : en?.points ?? item.points,
-      objective: en?.objective ?? item.objective,
-      cta: item.cta && { href: item.cta.href, label: en?.ctaLabel ?? item.cta.label },
-    };
-  };
-
-  const pranpatra = campaign("pranpatra", area);
+  const item = campaignsData.campaigns.find((c) => c.id === "pranpatra")!;
+  const pranpatra = isEn ? campaignsEn.pranpatra : { ...item, title: item.title.replace(/^\d+\.\s*/, "") };
 
   const pillars = [
     {
@@ -82,31 +58,23 @@ export default function AbhiyanPage() {
     },
   ];
 
-  const activities: { year: string; entry: Detail }[] = [
-    { year: "2026", entry: campaign("voter-list", area) },
-    { year: "2026", entry: campaign("buxar-yatra", t("माँ चंद्रिका देवी धाम, बक्सर", "Maa Chandrika Devi Dham, Buxar")) },
-    { year: "2026", entry: campaign("paper-leak") },
+  // Newest first
+  const events = [
     {
       year: "2024",
-      entry: {
-        tag: t("जनसंपर्क", "Public Connect"),
-        date: t("20 मार्च 2024", "20 March 2024"),
-        place: lucknow,
-        title: t("बागेश्वर धाम सरकार का स्वागत", "Welcoming Bageshwar Dham Sarkar"),
-        summary: t("लखनऊ आगमन पर बागेश्वर धाम सरकार का स्वागत-अभिनंदन।", "Welcome and greetings on Bageshwar Dham Sarkar’s arrival in Lucknow."),
-      },
+      title: t("बागेश्वर धाम सरकार का स्वागत", "Welcoming Bageshwar Dham Sarkar"),
+      text: t("20 मार्च 2024 को लखनऊ आगमन पर बागेश्वर धाम सरकार का स्वागत-अभिनंदन।", "Welcome and greetings on Bageshwar Dham Sarkar’s arrival in Lucknow on 20 March 2024."),
     },
     {
       year: "2024",
-      entry: {
-        tag: t("लोकसभा चुनाव 2024", "Lok Sabha 2024"),
-        date: t("29 फ़रवरी 2024", "29 February 2024"),
-        place: lucknow,
-        title: t("श्री रविदास मेहरोत्रा के चुनाव कार्यालय का उद्घाटन", "Election Office Opening of Shri Ravidas Mehrotra"),
-        summary: t("लखनऊ में चुनाव कार्यालय के उद्घाटन समारोह में सहभागिता।", "Took part in the opening of the campaign office in Lucknow."),
-      },
+      title: t("चुनाव कार्यालय का उद्घाटन", "Election Office Opening"),
+      text: t("29 फ़रवरी 2024 को लखनऊ में श्री रविदास मेहरोत्रा के चुनाव कार्यालय के उद्घाटन समारोह में सहभागिता।", "Took part in the opening of Shri Ravidas Mehrotra’s campaign office in Lucknow on 29 February 2024."),
     },
-    { year: "2020–24", entry: campaign("loksabha-2024") },
+    {
+      year: "2020–24",
+      title: t("लोकतंत्र, संविधान और महिला सम्मान का संघर्ष", "Democracy, the Constitution and women’s dignity"),
+      text: t("लोकसभा चुनाव 2024 में गठबंधन के समर्थन से लेकर महिला सुरक्षा व किसान न्याय के सत्याग्रह तक सक्रिय भूमिका।", "An active role, from supporting the alliance in the 2024 Lok Sabha election to satyagrahas for women’s safety and justice for farmers."),
+    },
   ];
 
   return (
@@ -114,12 +82,12 @@ export default function AbhiyanPage() {
       {/* Hero */}
       <section className="relative flex min-h-[440px] items-end bg-sp-crimson-deep lg:min-h-[540px]">
         <img
-          src="/images/chaupal-outreach.jpg"
+          src="/images/public-life-banner.jpg"
           alt={t("गाँव की चौपाल और संवाद", "Village chaupal and dialogue")}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_45%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-sp-crimson-deep/90 via-sp-crimson-deep/55 to-sp-crimson-deep/10" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-sp-crimson-deep/80 via-sp-crimson-deep/25 to-transparent" />
         <div className={`${wrap} relative w-full pb-14 pt-24 text-white`}>
           <h1 className="font-serif text-5xl font-bold leading-[1.25] !text-white sm:text-7xl lg:text-8xl">
             {t("जनजीवन", "Public Life")}
@@ -136,8 +104,8 @@ export default function AbhiyanPage() {
         <div className={`${wrap} grid gap-10 lg:grid-cols-12 lg:items-start`}>
           <Reveal className="lg:col-span-5 lg:sticky lg:top-28">
             <h2 className={heading}>
-              {t("गाँव की आवाज़ से", "From village voices")}
-              <span className="block text-sp-green-dark">{t("जनता के हक़ तक", "to people’s rights")}</span>
+              {t("गाँव की आवाज़ से", "From village voices")}{" "}
+              {t("जनता के हक़ तक", "to people’s rights")}
             </h2>
             <div className="mt-7 h-px max-w-sm bg-line" />
             <p className={`${body} mt-6 max-w-lg`}>
@@ -149,7 +117,7 @@ export default function AbhiyanPage() {
           </Reveal>
           <div className="grid gap-3 lg:col-span-7 lg:gap-4 md:grid-cols-12">
             <Photo
-              src="/images/473591959_enhanced.jpg"
+              src="/images/public-life-dialogue.jpg"
               alt={t("बस्ती में लोगों से मुलाक़ात", "Meeting residents in the neighbourhood")}
               caption={t("स्थानीय लोगों से सीधा संवाद", "Direct dialogue with local people")}
               className="min-h-[310px] md:col-span-8 md:min-h-[500px]"
@@ -181,23 +149,13 @@ export default function AbhiyanPage() {
           <Reveal>
             <p className="font-serif text-7xl font-bold leading-none text-sp-red lg:text-8xl">2026</p>
             <h2 className="mt-6 text-left font-serif text-3xl font-bold !leading-[1.3] text-ink md:text-4xl">{pranpatra.title}</h2>
-            <p className={`${body} mt-4`}>{pranpatra.summary}</p>
-            <ul className="mt-5 space-y-3">
-              {pranpatra.points?.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm leading-7 text-ink">
-                  <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-sp-red" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-            {pranpatra.objective && (
-              <p className="mt-5 border-l-4 border-sp-green pl-4 text-sm leading-7 text-ink">
-                <strong className="block text-sp-green-dark">{t("उद्देश्य", "Objective")}</strong>
-                {pranpatra.objective}
-              </p>
-            )}
+            <p className={`${body} mt-4`}>
+              {pranpatra.summary}
+              {pranpatra.points?.length ? ` ${t("मुख्य वादे:", "Key promises:")} ${pranpatra.points.join("; ")}${t("।", ".")}` : ""}
+              {pranpatra.objective ? ` ${t("उद्देश्य:", "Objective:")} ${pranpatra.objective}` : ""}
+            </p>
           </Reveal>
-          <Photo src="/images/door-to-door-manifesto.jpg" alt={pranpatra.title} className="min-h-[330px] md:min-h-[450px]" />
+          <Photo src="/images/public-life-manifesto.jpg" alt={pranpatra.title} className="aspect-[4/3]" />
         </div>
       </section>
 
@@ -206,8 +164,8 @@ export default function AbhiyanPage() {
         <div className={`${wrap} grid gap-10 lg:grid-cols-12 lg:items-start`}>
           <Reveal className="lg:col-span-5 lg:sticky lg:top-28">
             <h2 className={heading}>
-              {t("गाँव के सवालों से", "From village questions")}
-              <span className="block text-sp-green-dark">{t("संगठन के काम तक", "to organisational work")}</span>
+              {t("गाँव के सवालों से", "From village questions")}{" "}
+              {t("संगठन के काम तक", "to organisational work")}
             </h2>
             <div className={`${body} mt-6 space-y-4`}>
               <p>
@@ -245,41 +203,22 @@ export default function AbhiyanPage() {
         </div>
       </section>
 
-      {/* Activity by year */}
+      {/* Events by year */}
       <section className="py-14 lg:py-20">
         <div className={wrap}>
-          <Reveal className="grid gap-6 pb-10 lg:grid-cols-2 lg:items-end">
-            <h2 className={heading}>
-              {t("अभियान, यात्राएँ और", "Campaigns, yatras and")}
-              <span className="block text-sp-red">{t("जनता के बीच मौजूदगी", "presence among people")}</span>
-            </h2>
-            <p className={`${body} text-sm`}>
-              {t(
-                "मतदाता जागरूकता से लेकर युवाओं के सवाल और चुनावी सहभागिता तक, सबसे नया पहले। विवरण देखने के लिए किसी भी पंक्ति पर क्लिक करें।",
-                "From voter awareness to the concerns of the young and election participation, newest first. Select any row to see the details.",
-              )}
-            </p>
+          <Reveal className="grid gap-5 pb-10 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className={`${heading} !text-sp-red`}>{t("जनसंपर्क और आयोजन", "Outreach and events")}</h2>
+            <p className={body}>{t("स्वागत-अभिनंदन, चुनावी सहभागिता और जनसंघर्ष के कुछ पड़ाव।", "Moments of welcome, election participation and struggle.")}</p>
           </Reveal>
           <ul className="border-t border-line">
-            {activities.map(({ year, entry }) => (
-              <li key={entry.title} className="border-b border-line">
-                <Reveal>
-                  <button
-                    type="button"
-                    onClick={() => setDetail(entry)}
-                    className="group grid w-full gap-2 py-8 text-left sm:grid-cols-[11rem_1fr_auto] sm:items-center sm:gap-6"
-                  >
-                    <span className="font-serif text-4xl font-bold text-sp-red">{year}</span>
-                    <span>
-                      <span className="block font-serif text-2xl font-bold leading-snug text-ink group-hover:text-sp-red-dark">{entry.title}</span>
-                      <span className="mt-1 block text-xs font-semibold text-sp-green-dark">
-                        {entry.date}
-                        {entry.place && ` · ${entry.place}`}
-                      </span>
-                      <span className="mt-2 block text-sm leading-7 text-ink-soft">{entry.summary}</span>
-                    </span>
-                    <ArrowRight className="hidden h-5 w-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-sp-red sm:block" />
-                  </button>
+            {events.map((event) => (
+              <li key={event.title} className="border-b border-line">
+                <Reveal className="grid gap-3 py-8 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6">
+                  <p className="text-left font-serif text-4xl font-bold text-sp-red lg:text-5xl">{event.year}</p>
+                  <div>
+                    <h3 className="text-left font-serif text-2xl font-bold leading-snug text-ink">{event.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-ink-soft">{event.text}</p>
+                  </div>
                 </Reveal>
               </li>
             ))}
@@ -315,7 +254,6 @@ export default function AbhiyanPage() {
         </div>
       </section>
 
-      <DetailDialog detail={detail} onClose={() => setDetail(null)} />
     </div>
   );
 }

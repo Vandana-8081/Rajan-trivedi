@@ -12,8 +12,8 @@ const config: Config = {
         ivory: "#f5f3ee",
         cream: "#f6ece2",
         tint: "#efeae1",
-        ink: "#000000",
-        "ink-soft": "#000000",
+        ink: "#141414",
+        "ink-soft": "#454545",
         muted: "#78716c",
         line: "#e5dfd5",
         sp: {

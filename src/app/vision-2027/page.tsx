@@ -93,7 +93,7 @@ export default function Vision2027Page() {
 
       {/* Intro & Quick Anchor Jump */}
       <section className="bg-white py-10 border-b border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <p className="text-ink-soft text-base sm:text-lg max-w-4xl leading-relaxed">
             {isEn
               ? "Bhagwant Nagar needs real work, not empty speeches. From timely canal water and doctors in hospitals to working bridges, safe crops, and playgrounds for youth, each commitment below pairs ground reality with a clear roadmap."
@@ -116,7 +116,7 @@ export default function Vision2027Page() {
 
       {/* 6 Vision Pillars */}
       <section className="surface-ivory py-14 space-y-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {visionData.pillars.map((pillar) => {
             const pEn = pillarsEn[pillar.id];
             return (

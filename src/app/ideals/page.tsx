@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight, Quote, X } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
 import { Reveal } from "@/components/home/motion";
 import { featuredIdeal, idealsList, IdealPerson } from "@/data/ideals";
 import { useLanguage } from "@/context/LanguageContext";
@@ -42,22 +41,37 @@ export default function IdealsPage() {
   const gistLabel = isEn ? "Gist of the ideas" : "विचारों का सार";
   const readMore = isEn ? "Read more" : "और पढ़ें";
 
+  const half = Math.ceil(idealsList.length / 2);
+  const bannerPeople = [...idealsList.slice(0, half), featuredIdeal, ...idealsList.slice(half)];
+
   return (
     <div>
-      <PageHero
-        breadcrumb={isEn ? "Our ideals" : "हमारे आदर्श"}
-        title={isEn ? "Our ideals" : "हमारे आदर्श"}
-        subtitle={
-          isEn
-            ? "Inspired by those whose ideas gave society its direction."
-            : "उन विचारों से प्रेरणा, जिन्होंने समाज को दिशा दी।"
-        }
-      />
+      {/* Banner: portraits of all ideals, Netaji in the centre */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-sp-crimson-deep via-sp-crimson to-sp-crimson-deep text-white">
+        <div aria-hidden="true" className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-sp-red/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-sp-green/30 blur-3xl" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 text-center">
+          <h1 className="sr-only">{isEn ? "Our ideals" : "हमारे आदर्श"}</h1>
+          <ul className="grid grid-cols-4 gap-2 sm:gap-3 lg:flex lg:justify-center lg:items-end">
+            {bannerPeople.map((person) => (
+              <li
+                key={person.id}
+                className={`lg:flex-1 overflow-hidden rounded-t-full rounded-b-xl border-2 bg-white shadow-lg shadow-black/30 ${
+                  person.id === featuredIdeal.id ? "order-first col-span-4 justify-self-center w-[46%] sm:w-[30%] lg:order-none lg:w-auto border-sp-green aspect-[3/4] lg:aspect-[2/3] lg:flex-[1.35]" : "border-white/80 aspect-[3/4]"
+                }`}
+              >
+                <img src={person.image} alt={nameOf(person)} title={nameOf(person)} className="w-full h-full object-cover object-top" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="sp-split-rule" />
+      </section>
 
       {/* Netaji's thought */}
       <section className="surface-cream py-12 lg:py-20">
         <Reveal>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-10 lg:gap-20 items-center">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-10 lg:gap-20 items-center">
             <div>
               <h2 className="font-serif text-3xl lg:text-[2.6rem] leading-tight text-ink">
                 {isEn ? "Netaji's thought" : "नेताजी के विचार"}
@@ -190,7 +204,7 @@ export default function IdealsPage() {
                 <p className="text-sm text-ink-soft leading-relaxed">
                   {isEn ? selected.essenceEn : selected.essenceHi}
                 </p>
-                <p className="text-sm text-ink leading-relaxed pt-1 border-t border-line">
+                <p className="text-sm text-ink-soft leading-relaxed pt-1 border-t border-line">
                   {isEn ? selected.detailsEn : selected.detailsHi}
                 </p>
               </div>

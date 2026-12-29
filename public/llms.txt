@@ -10,8 +10,8 @@
 - Priorities: farming and the Sharda canal, stray cattle relief, youth, education and sports, healthcare, roads and bridges, religious tourism
 
 ## Pages
-- [About](/parichay)
-- [Public Life](/abhiyan)
+- [About](/about)
+- [Public Life](/public-life)
 - [Our Ideals](/ideals)
 - [Media](/media)
 - [Join Team](/team)

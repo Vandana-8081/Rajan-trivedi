@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { MessageSquare, Send, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
-const LINK = /(https?:\/\/[^\s,।]+[^\s,।.)]|\/(?:parichay|abhiyan|ideals|vision-2027|media|e-card|team|contact)\b)/g;
+const LINK = /(https?:\/\/[^\s,।]+[^\s,।.)]|\/(?:about|public-life|ideals|vision-2027|media|e-card|team|contact)\b)/g;
 
 /** जवाब में आए पेज और वेब पते क्लिक करने लायक बनाता है */
 function Linked({ text, onNavigate }: { text: string; onNavigate: () => void }) {
@@ -20,6 +20,29 @@ function Linked({ text, onNavigate }: { text: string; onNavigate: () => void }) 
       </Link>
     );
   });
+}
+
+// Robot with a speech bubble; the motion is defined in globals.css (.bot-*)
+function ChatBotIcon() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="bot-float h-10 w-10 sm:h-12 sm:w-12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M19 18v-5" />
+      <circle cx="19" cy="10" r="2.8" />
+      <rect x="7" y="18" width="28" height="23" rx="9" />
+      <path d="M7 26H4v8h3M35 26h3v8h-3" />
+      <g className="bot-eyes" fill="currentColor" stroke="none">
+        <circle cx="15.5" cy="28" r="2.8" />
+        <circle cx="26.5" cy="28" r="2.8" />
+      </g>
+      <path d="M16 34.5q5 3 10 0" />
+      <path d="M27 5h13a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-8l-5 4V10a5 5 0 0 1 0-5Z" fill="#fff" className="stroke-sp-red" strokeWidth="2" />
+      <g className="fill-sp-red" stroke="none">
+        {[30.5, 36, 41.5].map((cx, i) => (
+          <circle key={cx} cx={cx} cy="12.5" r="1.9" className="bot-dot" style={{ animationDelay: `${i * 0.18}s` }} />
+        ))}
+      </g>
+    </svg>
+  );
 }
 
 export default function AssistantWidget() {
@@ -73,22 +96,12 @@ t("राजन त्रिवेदी की राजनीतिक या�
 t("कार्यालय से संपर्क कैसे करें?", "How can I contact the office?"),
   ];
 
-  // हर जवाब के बाद आगे पूछने के आसान विकल्प
-  const quickReplies = [
-    t("उनकी प्राथमिकताएँ क्या हैं?", "What are the priorities?"),
-    t("टीम से कैसे जुड़ें?", "How can I join the team?"),
-    t("संपर्क कैसे करें?", "How do I contact?"),
-  ];
-
   const bubble = "max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-left text-sm leading-6";
 
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} aria-label={t("सहायक से पूछें", "Ask assistant")} title={t("सहायक से पूछें", "Ask assistant")} className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[55] flex h-14 w-14 sm:h-[68px] sm:w-[68px] items-center justify-center rounded-full bg-sp-red text-white shadow-[0_10px_30px_rgba(224,38,47,0.35)] transition hover:scale-105 hover:bg-sp-red-dark motion-reduce:transition-none">
-        <MessageSquare className="h-5 w-5" strokeWidth={2.1}>
-          <path d="M8 9h8" />
-          <path d="M8 13h5" />
-        </MessageSquare>
+        <ChatBotIcon />
       </button>
     );
   }
@@ -125,15 +138,6 @@ t("कार्यालय से संपर्क कैसे करें?
           <div role="status" aria-label={t("लिख रहा है…", "Typing…")} className="flex w-fit gap-1 rounded-2xl bg-white px-4 py-4 shadow-sm">
             {[0, 150, 300].map((delay) => (
               <span key={delay} style={{ animationDelay: `${delay}ms` }} className="h-2 w-2 animate-bounce rounded-full bg-muted motion-reduce:animate-none" />
-            ))}
-          </div>
-        )}
-        {!busy && turns.at(-1)?.role === "assistant" && (
-          <div className="flex flex-wrap gap-2">
-            {quickReplies.map((reply) => (
-              <button key={reply} type="button" onClick={() => ask(reply)} className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink hover:border-sp-red hover:text-sp-red">
-                {reply}
-              </button>
             ))}
           </div>
         )}

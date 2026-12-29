@@ -4,15 +4,17 @@ import Link from "next/link";
 import { ExternalLink, MapPin, MessageSquare } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
+import InstallApp from "@/components/layout/InstallApp";
 
 const footerLinkLabelsEn: Record<string, string> = {
   "/": "Home",
-  "/parichay": "About",
-  "/abhiyan": "Public Life",
+  "/about": "About",
+  "/public-life": "Public Life",
+  "/blogs": "Blogs",
   "/ideals": "Our Ideals",
+  "/e-card": "E-Card",
   // "/vision-2027": "Vision 2027",
   "/media": "Media",
-  "/e-card": "E-Card",
   "/team": "Join Team",
   "/contact": "Contact",
   // "/privacy": "Privacy Policy",
@@ -50,7 +52,7 @@ export default function Footer() {
         />
       </svg>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           {/* Left Column (4 cols): Logo + Tagline + Social Icons */}
           <div className="md:col-span-4 space-y-5">
             <Link
@@ -65,7 +67,7 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="text-white/85 text-sm">
+            <p className="max-w-xs !text-left text-sm leading-7 text-white/85">
               {isEn
                 ? "Village Sasan • Socialist Ideology • Public Service"
                 : "ग्राम ससान • समाजवादी विचारधारा • जनसेवा"}
@@ -77,9 +79,9 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/15 hover:text-white transition-colors"
+                className="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/15 hover:text-white transition-colors"
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current" strokeWidth="2">
                   <rect x="2" y="2" width="20" height="20" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
@@ -90,9 +92,9 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/15 hover:text-white transition-colors"
+                className="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/15 hover:text-white transition-colors"
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
                   <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V11H7.8v3h2.6v8h3.1z" />
                 </svg>
               </a>
@@ -101,9 +103,9 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X"
-                className="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/15 hover:text-white transition-colors"
+                className="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center text-white/90 hover:bg-white/15 hover:text-white transition-colors"
               >
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
                   <path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.6-8.69L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z" />
                 </svg>
               </a>
@@ -112,10 +114,10 @@ export default function Footer() {
 
           {/* Middle Column (4 cols): Key Pages */}
           <div className="md:col-span-4">
-            <h3 className="text-sm font-semibold text-white mb-4">
+            <h3 className="mb-6 text-lg font-bold uppercase tracking-wide text-white">
               {isEn ? "Key Pages" : "प्रमुख पृष्ठ"}
             </h3>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-4 text-base">
               <li>
                 <Link href="/" className="text-white/80 hover:text-white transition-colors">
                   {isEn ? "Home" : "होम"}
@@ -145,12 +147,12 @@ export default function Footer() {
 
           {/* Right Column (4 cols): Contact */}
           <div className="md:col-span-4">
-            <h3 className="text-sm font-semibold text-white mb-4">
+            <h3 className="mb-6 text-lg font-bold uppercase tracking-wide text-white">
               {isEn ? "Contact" : "संपर्क"}
             </h3>
-            <ul className="space-y-3.5 text-sm text-white/85">
+            <ul className="space-y-4 text-base leading-7 text-white/85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-white/80 shrink-0 mt-1" />
+                <MapPin className="w-5 h-5 text-sp-green shrink-0 mt-1" />
                 <span>
                   {isEn
                     ? "Village Sasan, Post Behta Bhawani, Tehsil Bighapur, Dist. Unnao (UP)"
@@ -158,7 +160,7 @@ export default function Footer() {
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <MessageSquare className="w-4 h-4 text-white/80 shrink-0" />
+                <MessageSquare className="w-5 h-5 text-sp-green shrink-0" />
                 <Link
                   href="/contact"
                   className="hover:text-white underline-offset-4 hover:underline transition-colors"
@@ -167,6 +169,10 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
+
+            <div className="mt-6">
+              <InstallApp />
+            </div>
           </div>
         </div>
 

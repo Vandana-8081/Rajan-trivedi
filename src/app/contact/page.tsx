@@ -27,10 +27,12 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [website, setWebsite] = useState("");
 
   const mainSocials = siteConfig.socialChannels.filter((s) => s.note === "मुख्य लिंक");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -48,28 +50,53 @@ export default function ContactPage() {
       return;
     }
 
-    const refId = `MSG-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-    setSubmittedRef(refId);
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          panchayat,
+          enquiry: enquiryOptions.find((o) => o.value === enquiryType)?.en,
+          subject,
+          message,
+          website,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ref) throw new Error();
+      setSubmittedRef(data.ref);
+    } catch {
+      setError(
+        isEn
+          ? "Your message could not be sent. Please try again later or reach us on social media."
+          : "आपका संदेश भेजा नहीं जा सका। कुछ देर बाद फिर कोशिश करें या सोशल मीडिया पर संपर्क करें।"
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
     <div>
       <h1 className="sr-only">{isEn ? "Contact Rajan Trivedi" : "राजन त्रिवेदी से संपर्क करें"}</h1>
-      {/* Full-width Google Map Hero */}
+      {/* Full-width photo banner */}
       <section className="w-full bg-cream">
-        <iframe
-          title={isEn ? "166 Bhagwant Nagar, Unnao Map" : "166 भगवंत नगर, उन्नाव मानचित्र"}
-          src="https://www.google.com/maps?q=Sasan,+Behta+Bhawani,+Bighapur,+Unnao,+Uttar+Pradesh&output=embed"
-          className="w-full h-[250px] sm:h-[300px] border-0 block"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
+        <img
+          src="/images/contact-team.jpg"
+          alt={isEn ? "Rajan Trivedi with Samajwadi Party workers" : "समाजवादी पार्टी के कार्यकर्ताओं के साथ राजन त्रिवेदी"}
+          width={2400}
+          height={688}
+          className="block w-full h-auto max-sm:aspect-[2/1] max-sm:object-cover max-sm:object-[40%_50%]"
         />
         <div className="sp-split-rule" />
       </section>
 
       <section className="surface-ivory py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Direct & Official Contact */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
@@ -308,12 +335,25 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  {/* Hidden from people; catches bots */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-sp-red hover:bg-sp-red-dark text-white text-sm font-semibold shadow-md transition-colors"
+                    disabled={sending}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-sp-red hover:bg-sp-red-dark text-white text-sm font-semibold shadow-md transition-colors disabled:opacity-60"
                   >
                     <Send className="w-4 h-4" />
-                    <span>{isEn ? "Send message" : "संदेश भेजें"}</span>
+                    <span>{sending ? (isEn ? "Sending..." : "भेजा जा रहा है...") : isEn ? "Send message" : "संदेश भेजें"}</span>
                   </button>
                 </form>
               )}

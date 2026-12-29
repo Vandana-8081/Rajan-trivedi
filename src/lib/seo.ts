@@ -11,11 +11,11 @@ export const PAGES = {
     en: { title: "Rajan Trivedi Official Website | SP Leader, Unnao", description: "Official website of Rajan Trivedi, Samajwadi Party leader from Sasan village, active in 166 Bhagwant Nagar, Unnao. Know his work and priorities." },
     hi: { title: "राजन त्रिवेदी | सपा नेता, आधिकारिक वेबसाइट", description: "राजन त्रिवेदी सपा नेता की आधिकारिक वेबसाइट। 166 भगवंत नगर, उन्नाव में जनसेवा, जनसंपर्क अभियान, प्राथमिकताएँ और टीम से जुड़ने की जानकारी।" },
   },
-  "/parichay": {
+  "/about": {
     en: { title: "About Rajan Trivedi | Samajwadi Party Leader", description: "About Rajan Trivedi of village Sasan, Bighapur: roots, education at Lucknow University, ideology and public work in the Samajwadi Party." },
     hi: { title: "राजन त्रिवेदी का परिचय | सपा नेता, उन्नाव", description: "ग्राम ससान, बीघापुर के राजन त्रिवेदी का परिचय: गाँव और जड़ें, लखनऊ विश्वविद्यालय से शिक्षा, विचारधारा और समाजवादी पार्टी में जनसेवा।" },
   },
-  "/abhiyan": {
+  "/public-life": {
     en: { title: "Public Life and Campaigns | Rajan Trivedi", description: "Public outreach, padyatra, chaupal meetings and campaigns of Rajan Trivedi, SP leader, across the 166 Bhagwant Nagar constituency of Unnao." },
     hi: { title: "जनजीवन और जनसंपर्क अभियान | राजन त्रिवेदी", description: "166 भगवंत नगर, उन्नाव में सपा नेता राजन त्रिवेदी की पदयात्रा, चौपाल, जनसंपर्क अभियान और जनसेवा से जुड़े कार्यक्रमों की जानकारी।" },
   },
@@ -42,6 +42,10 @@ export const PAGES = {
   "/vision-2027": {
     en: { title: "Vision 2027 for Bhagwant Nagar | Rajan Trivedi", description: "Rajan Trivedi's priorities for Bhagwant Nagar: irrigation, healthcare, youth and education, roads and bridges, and religious tourism." },
     hi: { title: "भगवंत नगर विज़न 2027 | राजन त्रिवेदी", description: "भगवंत नगर के लिए राजन त्रिवेदी की प्राथमिकताएँ: सिंचाई और नहर, स्वास्थ्य, युवा और शिक्षा, सड़क-पुल तथा धार्मिक पर्यटन।" },
+  },
+  "/blogs": {
+    en: { title: "Social Issues and Ideas | Rajan Trivedi", description: "Articles on social justice, PDA and participation, farming, youth and jobs, education, women, public health and rural development." },
+    hi: { title: "सामाजिक मुद्दे और विचार | राजन त्रिवेदी", description: "सामाजिक न्याय, पीडीए और भागीदारी, किसान, युवा रोज़गार, शिक्षा, महिला सशक्तिकरण, स्वास्थ्य और ग्रामीण विकास पर लेख पढ़ें।" },
   },
   "/privacy": {
     en: { title: "Privacy Policy | Rajan Trivedi Official Website", description: "How the information you share on the official website of Rajan Trivedi is used, stored and protected, and how to reach the team about it." },

@@ -43,7 +43,7 @@ export default function MediaPreviewSection() {
     <>
       {/* Gallery */}
       <section className="surface-ivory pt-14 sm:pt-20">
-        <div className="max-w-7xl mx-auto flex items-end justify-between gap-4 px-4 pb-8 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex items-end justify-between gap-4 px-4 pb-8 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink">{isEn ? "Photo Gallery" : "फ़ोटो गैलरी"}</h2>
           <Link
             href="/media"

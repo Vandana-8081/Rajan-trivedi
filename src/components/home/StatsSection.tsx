@@ -18,7 +18,7 @@ export default function StatsSection() {
 
   return (
     <section className="footer-crimson py-20 sm:py-28 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           dark
           center

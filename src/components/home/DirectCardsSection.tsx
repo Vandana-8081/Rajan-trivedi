@@ -77,7 +77,7 @@ export default function DirectCardsSection() {
 
   return (
     <section className="surface-ivory py-16 sm:py-20">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <Reveal className="h-full">
           <DirectCard
             icon={IdCard}

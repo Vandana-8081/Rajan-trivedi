@@ -245,7 +245,7 @@ export default function TeamPage() {
                   type="submit"
                   className="w-full py-3.5 rounded-full bg-sp-red hover:bg-sp-red-dark text-white text-sm font-semibold shadow-md transition-colors"
                 >
-                  {t("मैं तैयार हूँ, मुझे जोड़ें", "I am ready, add me")}
+                  {t("टीम से जुड़ें", "Join the Team")}
                 </button>
               </form>
             )}

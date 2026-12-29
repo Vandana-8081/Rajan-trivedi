@@ -8,7 +8,7 @@ import { campaignsData } from "@/data/campaigns";
 import { homeData } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
 import { visionData } from "@/data/vision2027";
-import { campaignsEn } from "@/components/abhiyan/content";
+import { campaignsEn } from "@/components/public-life/content";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
 import { ImageReveal } from "./effects";
@@ -54,12 +54,6 @@ const activities = [
     titleEn: "Shivpal Singh Yadav’s Yatra",
     descEn: "Organized the grand welcome and darshan-pujan programme from Lucknow to Maa Chandrika Devi Dham, Buxar.",
   },
-  {
-    titleHi: "2027 मिशन और पीडीए अभियान",
-    descHi: "#Rajan4Unnao अभियान के तहत 2027 विधानसभा चुनाव की तैयारियाँ तेज़ कीं और लोगों को मतदाता सूची के प्रति जागरूक किया।",
-    titleEn: "Mission 2027 and PDA Campaign",
-    descEn: "Accelerated preparations for the 2027 Assembly elections and voter list awareness under #Rajan4Unnao.",
-  },
 ];
 
 // Timeline date column, in the same order as `activities`
@@ -67,7 +61,6 @@ const periods = [
   { hi: "2020", en: "2020" },
   { hi: "आधार", en: "Base" },
   { hi: "2026", en: "2026" },
-  { hi: "आज", en: "Today" },
 ];
 
 // Photos for the three party cards, in order
@@ -95,7 +88,7 @@ const priorities = [
 const wrap = "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8";
 const lift = "h-full transition duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none";
 
-export default function ParichayPage() {
+export default function AboutPage() {
   const { lang } = useLanguage();
   const isEn = lang === "en";
   const facts = isEn ? factsEn : biographyData.quickFacts;
@@ -122,15 +115,14 @@ export default function ParichayPage() {
           <Reveal>
             <h1
               style={{
-                fontFamily: display,
-                lineHeight: isEn ? 1 : 1.25,
+                lineHeight: isEn ? 1.05 : 1.3,
               }}
-              className={`mt-4 font-black text-6xl sm:text-7xl lg:text-8xl text-[#1b1c1e] ${isEn ? "tracking-tighter" : ""}`}
+              className="mt-4 font-serif font-semibold text-6xl sm:text-7xl lg:text-8xl text-ink"
             >
               {isEn ? "Rajan" : "राजन"}
               <span className="block text-sp-red-dark">{isEn ? "Trivedi" : "त्रिवेदी"}</span>
             </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink">
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
               {isEn
                 ? "Coming from Village Sasan in Unnao’s Bighapur tehsil, Rajan Trivedi is an active Samajwadi Party leader, serving the people under the leadership of Shri Akhilesh Yadav and the guidance of Shri Shivpal Singh Yadav."
                 : homeData.intro.paragraphs[0]}
@@ -184,7 +176,7 @@ export default function ParichayPage() {
                 ].map((block) => (
                   <div key={block.heading}>
                     <h3 className="text-lg font-bold text-sp-green-dark">{block.heading}</h3>
-                    <p className="mt-1 leading-relaxed text-ink">{block.body}</p>
+                    <p className="mt-1 leading-relaxed text-ink-soft">{block.body}</p>
                   </div>
                 ))}
               </div>
@@ -213,9 +205,10 @@ export default function ParichayPage() {
               </div>
               <div className="space-y-3 sm:space-y-4">
                 <ImageReveal
-                  src="/images/akhilesh-yadav-office.jpg"
-                  alt={isEn ? "With Shri Akhilesh Yadav" : "श्री अखिलेश यादव जी के साथ"}
+                  src="/images/about-portrait.jpg"
+                  alt={isEn ? "Rajan Trivedi" : "राजन त्रिवेदी"}
                   className="aspect-[3/4]"
+                  imgClassName="object-[50%_20%]"
                   delay={150}
                 />
                 <Reveal delay={150} className="grid h-36 sm:h-52 place-items-center rounded-xl bg-sp-green-dark text-white">
@@ -328,7 +321,7 @@ export default function ParichayPage() {
             </div>
           </div>
           <div className="mt-8 text-center">
-            <Link href="/abhiyan" className="inline-flex items-center gap-2 rounded-full bg-sp-red hover:bg-sp-red-dark px-6 py-3 text-sm font-semibold text-white">
+            <Link href="/public-life" className="inline-flex items-center gap-2 rounded-full bg-sp-red hover:bg-sp-red-dark px-6 py-3 text-sm font-semibold text-white">
               {isEn ? "Public Life" : "जनजीवन"}
               <ArrowRight className="w-4 h-4" />
             </Link>
@@ -344,7 +337,7 @@ export default function ParichayPage() {
               {isEn ? "The Political Journey" : "राजनीतिक यात्रा"}
             </h2>
             <span aria-hidden className="hidden md:block h-px flex-1 bg-line" />
-            <p style={{ fontFamily: isEn ? undefined : text }} className="text-sm sm:text-base text-[#5b403d]">
+            <p style={{ fontFamily: isEn ? undefined : text }} className="text-sm sm:text-base text-ink-soft">
               {isEn ? "From Activism to Public Outreach" : "सक्रियता से जनसंपर्क तक"}
             </p>
           </Reveal>
@@ -380,7 +373,7 @@ export default function ParichayPage() {
                       <h3 style={{ fontFamily: text }} className={`font-bold ${latest ? "text-xl sm:text-2xl text-sp-green-dark" : "text-lg text-[#1b1c1e]"}`}>
                         {title}
                       </h3>
-                      <p className={`mt-2 leading-relaxed text-[#5b403d] ${latest ? "text-base" : "text-sm"}`}>
+                      <p className={`mt-2 leading-relaxed text-ink-soft ${latest ? "text-base" : "text-sm"}`}>
                         {isEn ? item.descEn : item.descHi}
                       </p>
                     </div>

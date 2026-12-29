@@ -67,7 +67,7 @@ export default function ConnectSection() {
         <img src="/images/481263908_enhanced.jpg" alt="Citizens at a public meeting" loading="lazy" className="h-full w-full object-cover opacity-20 grayscale" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="grid gap-6 border-b border-white/25 pb-10 lg:grid-cols-[1fr_1fr_auto] lg:items-end lg:gap-10">
           <div>
             <h2 className="text-left font-serif text-3xl font-bold !leading-[1.3] !text-white sm:text-5xl">
@@ -96,7 +96,7 @@ export default function ConnectSection() {
           render={(card) => {
             const [title, text] = card[lang];
             return (
-              <Link href="/abhiyan" className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-lg">
+              <Link href="/public-life" className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-lg">
                   <span className="relative flex flex-1 flex-col">
                     {/* hover पर लाल रंग ऊपर से नीचे उतरता है */}
                     <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0 bg-sp-red transition-[height] duration-500 group-hover:h-full group-focus-visible:h-full motion-reduce:transition-none" />

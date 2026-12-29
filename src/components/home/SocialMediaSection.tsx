@@ -53,7 +53,7 @@ export default function SocialMediaSection() {
 
   return (
     <section className="surface-cream py-16 sm:py-20 border-t border-line">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-10">
           <h2 className="font-serif text-3xl sm:text-4xl text-ink">
             {isEn ? "Latest from Social Media" : "सोशल मीडिया से ताज़ा अपडेट"}

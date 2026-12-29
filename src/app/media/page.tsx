@@ -98,7 +98,7 @@ export default function MediaPage() {
       {/* Tabs + justified grid */}
       <section className="surface-ivory py-10 sm:py-12">
         <h2 className="sr-only">{isEn ? "Photos of Rajan Trivedi" : "राजन त्रिवेदी की तस्वीरें"}</h2>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sticky top-[66px] z-30 mb-8 border-b border-line bg-ivory/95 backdrop-blur lg:top-[76px]">
             <div role="group" aria-label={isEn ? "Gallery categories" : "गैलरी श्रेणियाँ"} className="flex gap-2 overflow-x-auto py-3">
               {tabs.map((tab) => {

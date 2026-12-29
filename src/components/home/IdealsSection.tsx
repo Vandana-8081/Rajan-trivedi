@@ -64,7 +64,7 @@ export default function IdealsSection() {
 
   return (
     <section className="relative py-20 sm:py-24 text-white bg-[radial-gradient(circle_at_top_left,_#9a1622_0%,_#4a0a10_45%,_#1b3d22_100%)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-3">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white">
             {isEn ? "Voices of Our Ideals" : "हमारे आदर्श क्या कहते हैं"}

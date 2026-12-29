@@ -6,7 +6,7 @@
   html {
     scroll-behavior: smooth;
     background-color: #f5f3ee;
-    color: #000000;
+    color: #141414;
     font-size: 17px;
     --font-serif: "Rozha One", Georgia, serif;
     --font-sans: "Karma", "Segoe UI", Arial, sans-serif;
@@ -39,6 +39,12 @@
   }
 
   /* English में justify से बड़े gap कम आएँ, इसलिए लंबे शब्द टूटने दें */
+  /* One reading style for English paragraphs across the site */
+  html[lang="en"] main p:not(.font-serif) {
+    font-family: var(--font-sans);
+    line-height: 1.9;
+  }
+
   html[lang="en"] p {
     hyphens: manual;
     text-wrap: pretty;
@@ -79,3 +85,13 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Assistant launcher animation */
+@media (prefers-reduced-motion: no-preference) {
+  .bot-float { animation: bot-float 4s ease-in-out infinite; }
+  .bot-eyes { transform-box: fill-box; transform-origin: center; animation: bot-blink 5s infinite; }
+  .bot-dot { animation: bot-dot 2s ease-in-out infinite; }
+}
+@keyframes bot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes bot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes bot-dot { 0%, 60%, 100% { opacity: 0.6; } 30% { opacity: 1; } }

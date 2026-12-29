@@ -29,7 +29,7 @@ export default function PageHero({
           : "bg-gradient-to-br from-cream via-ivory to-tint text-ink"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className={image ? "lg:col-span-7 space-y-4" : "lg:col-span-10 space-y-4"}>
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium">

@@ -166,7 +166,7 @@ export default function ECardPage() {
         </nav>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:px-8 lg:py-14">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:px-8 lg:py-14">
         <div className="space-y-6">
           <Step number={1} title={t("अवसर चुनें", "Choose an occasion")} hint={t("त्योहार और राष्ट्रीय पर्व", "Festivals and national days")}>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
