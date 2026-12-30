@@ -12,7 +12,7 @@ const sliderPhotos = [
   { src: "/images/journey/slide-2 (2).jpg", alt: "नेतृत्व के साथ संवाद" },
   { src: "/images/journey/slider-4.jpg", alt: "श्री अखिलेश यादव जी के साथ संवाद" },
   { src: "/images/journey/slide-6.jpg", alt: "नेताजी के जन्मदिन पर केक समारोह" },
-  { src: "/images/journey/slide-7.jpg", alt: "श्री शिवपाल सिंह यादव जी के साथ यात्रा" },
+  { src: "/images/journey/shivpal-ji-saath.jpg", alt: "श्री शिवपाल सिंह यादव जी के साथ" },
   { src: "/images/journey/slide-9.jpg", alt: "श्री अखिलेश यादव जी के साथ कार्यक्रम" },
 ];
 
