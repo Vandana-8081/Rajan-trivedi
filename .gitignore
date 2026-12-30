@@ -5,3 +5,15 @@ node_modules/
 
 tsconfig.tsbuildinfo
 .github/modernize/
+
+# images not used by the site (kept locally only)
+public/images/about-hero.jpg
+public/images/about-memento.jpg
+public/images/hero-banner-bg.jpg
+public/images/hero-banner-mobile.jpg
+public/images/og-rajan-trivedi.jpg
+public/images/public-life/office-group.jpg
+public/images/public-life/roadside-welcome.jpg
+public/images/public-life/village-gathering.jpg
+public/images/public-life/village-group.jpg
+public/images/public-life/waving.jpg

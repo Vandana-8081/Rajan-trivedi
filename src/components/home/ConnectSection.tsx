@@ -101,13 +101,13 @@ export default function ConnectSection() {
                     {/* hover पर लाल रंग ऊपर से नीचे उतरता है */}
                     <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0 bg-sp-red transition-[height] duration-500 group-hover:h-full group-focus-visible:h-full motion-reduce:transition-none" />
 
-                  <span className="relative block flex-1 px-7 pt-10 text-center">
+                  <span className="relative block flex-1 px-7 pt-7 text-center">
                     <span className="block font-serif text-2xl font-bold leading-snug text-ink transition-colors duration-500 group-hover:text-white group-focus-visible:text-white">{title}</span>
                     <span className="mt-2 block text-sm leading-7 text-ink-soft transition-colors duration-500 group-hover:text-white group-focus-visible:text-white">{text}</span>
                   </span>
 
                   {/* ब्रश जैसा निशान और तीर वाला टैब */}
-                  <span className="relative mt-2 flex h-24 items-end justify-center">
+                  <span className="relative mt-1 flex h-20 items-end justify-center">
                     <svg aria-hidden="true" viewBox="0 0 370 90" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-ivory transition-colors duration-500 group-hover:text-white/15 group-focus-visible:text-white/15">
                       <path fill="currentColor" d="M14 90C60 46 150 14 250 16c46 1 88 12 120 28l-6 8 6 5-14 2 8 9C310 44 250 34 190 42 124 51 66 72 34 90l2-7Z" />
                     </svg>
@@ -119,16 +119,16 @@ export default function ConnectSection() {
                   </span>
                   </span>
 
-                  <span className="relative block aspect-square overflow-hidden rounded-t-xl">
+                  <span className="relative block aspect-[5/4] overflow-hidden rounded-t-xl">
                     <img
                       src={card.image}
                       alt={title}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-[50%_30%]"
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute inset-[62px] flex scale-50 items-center justify-center rounded-xl bg-sp-red/50 text-white opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                      className="absolute inset-12 flex scale-50 items-center justify-center rounded-xl bg-sp-red/50 text-white opacity-0 transition duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
                     >
                       <card.icon className="h-16 w-16" strokeWidth={1.5} />
                     </span>

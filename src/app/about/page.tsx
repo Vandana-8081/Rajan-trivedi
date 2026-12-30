@@ -37,7 +37,7 @@ const partyEn = [
 
 const activities = [
   {
-    titleHi: "डिजिटल व जमीनी सक्रियता की शुरुआत",
+    titleHi: "डिजिटल व ज़मीनी सक्रियता की शुरुआत",
     descHi: "सोशल मीडिया और क्षेत्रीय संवाद के माध्यम से समाजवादी पार्टी की नीतियों के प्रचार-प्रसार में सक्रिय भूमिका।",
     titleEn: "Start of Digital and Grassroots Activism",
     descEn: "Active role in spreading Samajwadi Party policies through social media and grassroots outreach.",
@@ -384,7 +384,7 @@ export default function AboutPage() {
           </ol>
 
           <div className="mt-14 border-t border-line pt-8">
-            <h3 className="font-serif text-2xl text-ink">{isEn ? "Official Handles" : "आधिकारिक हैंडल"}</h3>
+            <h3 className="font-serif text-2xl text-ink">{isEn ? "Official Handles" : "आधिकारिक अकाउंट"}</h3>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
               {handles.map((channel) => (
                 <li key={channel.url}>

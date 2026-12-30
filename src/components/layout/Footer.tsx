@@ -115,7 +115,7 @@ export default function Footer() {
           {/* Middle Column (4 cols): Key Pages */}
           <div className="md:col-span-4">
             <h3 className="mb-3 text-lg font-bold uppercase tracking-wide text-white">
-              {isEn ? "Key Pages" : "प्रमुख पृष्ठ"}
+              {isEn ? "Key Pages" : "महत्वपूर्ण लिंक"}
             </h3>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-base">
               <li>

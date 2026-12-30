@@ -8,11 +8,11 @@ import { galleryHero, galleryPhotos, type GalleryCategory } from "@/data/gallery
 import { useLanguage } from "@/context/LanguageContext";
 
 const categories: { key: GalleryCategory; hi: string; en: string }[] = [
-  { key: "leadership", hi: "नेतृत्व भेंट", en: "Leadership Meetings" },
+  { key: "leadership", hi: "वरिष्ठजनों का साथ", en: "With Our Leaders" },
   { key: "campaign", hi: "अभियान", en: "Campaigns" },
   { key: "outreach", hi: "जनसंपर्क", en: "Public Outreach" },
   { key: "culture", hi: "समारोह व संस्कृति", en: "Events & Culture" },
-  { key: "portrait", hi: "व्यक्तिचित्र", en: "Portraits" },
+  { key: "portrait", hi: "विशेष तस्वीरें", en: "Portraits" },
 ];
 
 export default function MediaPage() {
@@ -77,12 +77,12 @@ export default function MediaPage() {
             </h1>
             <p className="mt-4 leading-7 text-white/80">
               {isEn
-                ? "Complete photographic archive across leadership meetings, campaigns, culture, and public outreach."
-                : "नेतृत्व भेंट, अभियान, संस्कृति और जनसंपर्क कार्यक्रमों का संपूर्ण फ़ोटो संग्रह।"}
+                ? "Complete photographic archive across moments with our leaders, campaigns, culture, and public outreach."
+                : "वरिष्ठजनों के साथ के पल, अभियान, संस्कृति और जनसंपर्क कार्यक्रमों का संपूर्ण फ़ोटो संग्रह।"}
             </p>
             <nav aria-label="Breadcrumb" className="mt-5 flex items-center gap-2 text-sm text-white/70">
               <Link href="/" className="hover:text-white">
-                {isEn ? "Home" : "मुखपृष्ठ"}
+                {isEn ? "Home" : "होम"}
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
               <span>{isEn ? "Photo Gallery" : "फ़ोटो गैलरी"}</span>

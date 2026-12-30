@@ -78,7 +78,7 @@ export const biographyData = {
     },
     {
       date: "फ़रवरी 2025",
-      title: "आधिकारिक हैंडल @RajantrivediSP",
+      title: "आधिकारिक अकाउंट @RajantrivediSP",
       description: "समाजवादी पार्टी की नीतियों और क्षेत्रीय संवाद के लिए नया मंच।",
       sourceLabel: "@RajantrivediSP",
       sourceUrl: "https://x.com/RajantrivediSP",

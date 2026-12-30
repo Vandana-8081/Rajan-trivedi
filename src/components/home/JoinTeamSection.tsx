@@ -57,6 +57,7 @@ export default function JoinTeamSection() {
 
           <div className="lg:col-span-5 min-h-[280px]">
             <img
+              loading="lazy"
               src="/images/office-meeting-netaji.jpg"
               alt={isEn ? "Team meeting" : "टीम राजन त्रिवेदी बैठक"}
               className="w-full h-full object-cover"

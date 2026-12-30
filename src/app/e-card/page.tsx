@@ -6,6 +6,7 @@ import { Check, ChevronRight, Download, ImagePlus, Share2, X } from "lucide-reac
 import { useLanguage } from "@/context/LanguageContext";
 import { CARD_H, CARD_W, LEADER_PHOTO, drawCard } from "./drawCard";
 import { occasions, type Occasion } from "./occasions";
+import SammanMaker from "@/components/samman/SammanMaker";
 
 function useImage(src: string | null | undefined) {
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -49,7 +50,7 @@ function Step({ number, title, hint, children }: { number: number; title: string
   );
 }
 
-export default function ECardPage() {
+function FestivalCard() {
   const { lang } = useLanguage();
   const isEn = lang === "en";
   const t = (hi: string, en: string) => (isEn ? en : hi);
@@ -144,7 +145,7 @@ export default function ECardPage() {
     }
     save(file);
     window.open("https://web.whatsapp.com/", "_blank", "noopener");
-    setNote(t("कार्ड डाउनलोड हो गया है। WhatsApp में इसे attach करके भेजें।", "The card has been downloaded. Attach it in WhatsApp to send it."));
+    setNote(t("कार्ड डाउनलोड हो गया है। WhatsApp में इसे जोड़कर भेजें।", "The card has been downloaded. Attach it in WhatsApp to send it."));
   };
 
   const inputClass =
@@ -152,20 +153,6 @@ export default function ECardPage() {
 
   return (
     <div className="surface-ivory">
-      <header className="mx-auto max-w-3xl px-4 pt-10 text-center sm:pt-14">
-        <h1 className="!text-center font-serif text-3xl font-bold !leading-[1.3] text-ink sm:text-5xl">
-          {t("अपने नाम से शुभकामनाएँ भेजें", "Send greetings in your name")}
-        </h1>
-        <p className="mt-4 !text-center text-ink-soft">
-          {t("अवसर चुनें, अपना नाम और फ़ोटो जोड़ें, और कार्ड डाउनलोड करें या साझा करें।", "Pick an occasion, add your name and photo, then download or share the card.")}
-        </p>
-        <nav aria-label="Breadcrumb" className="mt-4 flex items-center justify-center gap-2 text-sm">
-          <Link href="/" className="text-muted hover:text-sp-red">{t("होम", "Home")}</Link>
-          <ChevronRight className="h-3.5 w-3.5 text-muted" />
-          <span className="font-semibold text-sp-red">{t("ई-कार्ड", "E-Card")}</span>
-        </nav>
-      </header>
-
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:px-8 lg:py-14">
         <div className="space-y-6">
           <Step number={1} title={t("अवसर चुनें", "Choose an occasion")} hint={t("त्योहार और राष्ट्रीय पर्व", "Festivals and national days")}>
@@ -258,7 +245,7 @@ export default function ECardPage() {
           <div className="mb-3 flex items-center justify-between text-xs font-semibold text-white">
             <span className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-sp-green" />
-              {t("लाइव पूर्वावलोकन", "Live preview")}
+              {t("कार्ड की झलक", "Live preview")}
             </span>
             <span className="text-white/70">{selected[lang]}</span>
           </div>
@@ -288,6 +275,77 @@ export default function ECardPage() {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+type Tab = "festival" | "samman";
+
+export default function ECardPage() {
+  const { lang } = useLanguage();
+  const t = (hi: string, en: string) => (lang === "en" ? en : hi);
+  const [tab, setTab] = useState<Tab>("festival");
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("tab") === "samman") setTab("samman");
+  }, []);
+
+  // पते में टैब भी रहे, ताकि साझा किया हुआ लिंक सीधे वहीं खुले
+  const openTab = (next: Tab) => {
+    setTab(next);
+    const url = new URL(window.location.href);
+    if (next === "samman") url.searchParams.set("tab", next);
+    else url.searchParams.delete("tab");
+    window.history.replaceState(null, "", url);
+  };
+
+  const tabs: [Tab, string][] = [
+    ["festival", lang === "en" ? "Festivals & Days" : "त्योहार और पर्व"],
+    ["samman", lang === "en" ? "Yuva Gaurav Samman" : "युवा गौरव सम्मान"],
+  ];
+
+  return (
+    <div className="surface-ivory">
+
+      <div className="mx-auto max-w-xl px-4 pt-8">
+        <div className="grid grid-cols-2 gap-1 rounded-xl bg-cream p-1.5">
+          {tabs.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={tab === id}
+              onClick={() => openTab(id)}
+              className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${tab === id ? "bg-sp-red text-white shadow-sm" : "text-ink hover:text-sp-red"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <header className="mx-auto max-w-3xl px-4 pt-10 text-center">
+            <h1 className="!text-center font-serif text-3xl font-bold !leading-[1.3] text-ink sm:text-5xl">
+              {tab === "festival" ? t("अपने नाम से शुभकामनाएँ भेजें", "Send greetings in your name") : t("युवा गौरव सम्मान", "Yuva Gaurav Samman")}
+            </h1>
+            <p className="mt-4 !text-center text-ink-soft">
+              {tab === "festival"
+                ? t("अवसर चुनें, अपना नाम और फ़ोटो जोड़ें, और कार्ड डाउनलोड करें या साझा करें।", "Pick an occasion, add your name and photo, then download or share the card.")
+                : t("अपने क्षेत्र की प्रतिभाओं की उपलब्धियों का सम्मान करें और उनका व्यक्तिगत बधाई कार्ड बनाएं।", "Has someone from your village made you proud? Celebrate them with a card of honour and share the joy.")}
+            </p>
+            <nav aria-label="Breadcrumb" className="mt-5 flex items-center justify-center gap-2 text-sm">
+              <Link href="/" className="text-muted hover:text-sp-red">{t("होम", "Home")}</Link>
+              <ChevronRight className="h-3.5 w-3.5 text-muted" />
+              <span className="font-semibold text-sp-red">{t("ई-कार्ड", "E-Card")}</span>
+            </nav>
+      </header>
+
+      {/* दोनों बने रहते हैं, ताकि टैब बदलने पर भरी हुई जानकारी न मिटे */}
+      <div hidden={tab !== "festival"}>
+        <FestivalCard />
+      </div>
+      <div hidden={tab !== "samman"}>
+        <SammanMaker />
+      </div>
     </div>
   );
 }

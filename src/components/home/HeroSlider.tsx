@@ -35,11 +35,11 @@ export default function HeroSlider() {
             {slide === 1 && (
               <picture>
                 {/* Phones and other tall screens get the stacked version so every photo stays large */}
-                <source media="(max-aspect-ratio: 3/4)" srcSet="/images/hero-leaders-banner-phone.jpg" />
-                <source media="(max-aspect-ratio: 1/1)" srcSet="/images/hero-leaders-banner-mobile.jpg" />
-                <source media="(min-aspect-ratio: 19/10)" srcSet="/images/hero-leaders-banner-wide.jpg" />
+                <source media="(max-aspect-ratio: 3/4)" srcSet="/images/hero-leaders-banner-phone.jpg?v=2" />
+                <source media="(max-aspect-ratio: 1/1)" srcSet="/images/hero-leaders-banner-mobile.jpg?v=2" />
+                <source media="(min-aspect-ratio: 19/10)" srcSet="/images/hero-leaders-banner-wide.jpg?v=5" />
                 <img
-                  src="/images/hero-leaders-banner.jpg"
+                  src="/images/hero-leaders-banner.jpg?v=2"
                   alt={
                     isEn
                       ? "Rajan Trivedi with Mulayam Singh Yadav, Akhilesh Yadav and Shivpal Singh Yadav"
@@ -54,8 +54,8 @@ export default function HeroSlider() {
           <div className="w-full lg:w-7/12 flex flex-col items-center text-center">
             <Title
               style={{ fontFamily: isEn ? "'Playfair Display', Georgia, serif" : undefined }}
-              className={`uppercase tracking-wide font-extrabold select-none text-center text-[11vw] sm:text-[4.25rem] lg:text-[clamp(3.25rem,5.6vw,5rem)] ${
-                isEn ? "!leading-[1.1]" : "font-serif !leading-[1.3]"
+              className={`uppercase tracking-wide font-extrabold select-none text-center sm:text-[4.25rem] lg:text-[clamp(3.25rem,5.6vw,5rem)] ${
+                isEn ? "text-[10vw] !leading-[1.1]" : "text-[13vw] font-serif !leading-[1.3]"
               }`}
             >
               <span className="block whitespace-nowrap">
@@ -67,6 +67,9 @@ export default function HeroSlider() {
                 {isEn ? "Leader of Samajwadi Party" : "नेता, समाजवादी पार्टी"}
               </span>
             </Title>
+            <div className={`mt-2 whitespace-nowrap text-center font-serif font-bold text-[#0f1b3d] sm:mt-5 sm:text-3xl ${isEn ? "text-base" : "text-[5.8vw]"}`}>
+              {isEn ? "Always Among You, Always With You" : "आपके बीच, आपके साथ"}
+            </div>
           </div>
               )}
             </div>

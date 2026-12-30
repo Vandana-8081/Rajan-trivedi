@@ -39,6 +39,7 @@ export default function AboutSection() {
               <div aria-hidden="true" className="absolute -left-3 -top-3 h-2/3 w-2/3 rounded-tl-[2.5rem] bg-sp-red" />
               <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border-[6px] border-white bg-cream shadow-2xl shadow-sp-crimson-deep/20">
                 <img
+                  loading="lazy"
                   src={homeData.hero.portraitImage}
                   alt={isEn ? "Rajan Trivedi" : "राजन त्रिवेदी"}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -46,6 +47,7 @@ export default function AboutSection() {
               </div>
               <div className="absolute bottom-0 right-0 w-1/2 aspect-[4/3] overflow-hidden rounded-2xl border-4 border-white ring-2 ring-sp-green shadow-xl">
                 <img
+                  loading="lazy"
                   src={homeData.intro.image}
                   alt={isEn ? "Rajan Trivedi at a village chaupal" : "गाँव की चौपाल में राजन त्रिवेदी"}
                   className="w-full h-full object-cover"
@@ -57,7 +59,7 @@ export default function AboutSection() {
 
         <div className="lg:col-span-7">
           <SectionHeading
-            title={isEn ? "Rooted in the Village, Committed to the People" : homeData.intro.heading}
+            title={isEn ? "A Voice for the Village, a Life in Public Service" : homeData.intro.heading}
           />
 
           <Reveal delay={100} className={`mt-6 space-y-4 text-ink-soft leading-relaxed ${isEn ? "text-base" : "text-base sm:text-lg"}`}>

@@ -69,7 +69,7 @@ export default function IdealsSection() {
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white">
             {isEn ? "Voices of Our Ideals" : "हमारे आदर्श क्या कहते हैं"}
           </h2>
-          <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+          <p className="!text-center text-sm sm:text-base text-white/80 leading-relaxed">
             {isEn
               ? "Great thinkers and leaders whose timeless ideals of socialism, justice, and equality guide our public service"
               : "वे महान विचारक और नायक, जिनके समाजवाद, न्याय और बराबरी के आदर्श हमारी जनसेवा का मार्गदर्शक हैं"}
@@ -98,6 +98,7 @@ export default function IdealsSection() {
               >
                 <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/75 shadow-md bg-cream shrink-0">
                   <img
+                    loading="lazy"
                     src={person.image}
                     alt={isEn ? person.nameEn : person.nameHi}
                     className="w-full h-full object-cover object-top"

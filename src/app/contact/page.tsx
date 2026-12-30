@@ -287,7 +287,7 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-ink mb-1.5">
-                        {isEn ? "Enquiry Type *" : "संपर्क का प्रकार *"}
+                        {isEn ? "Enquiry Type *" : "किस बारे में लिख रहे हैं *"}
                       </label>
                       <select
                         value={enquiryType}
@@ -319,7 +319,7 @@ export default function ContactPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-ink mb-1.5">
-                      {isEn ? "Message or Grievance Details *" : "संदेश या समस्या का विवरण *"}
+                      {isEn ? "Message or Grievance Details *" : "अपना संदेश या समस्या लिखें *"}
                     </label>
                     <textarea
                       required

@@ -45,7 +45,7 @@ export default function PrivacyPage() {
 
           <div>
             <h2 className="font-serif text-2xl text-ink mb-2">
-              {isEn ? "3. Confidentiality Guarantee" : "3. गोपनीयता की गारंटी"}
+              {isEn ? "3. Confidentiality Guarantee" : "3. आपकी निजता का भरोसा"}
             </h2>
             <p>
               {isEn

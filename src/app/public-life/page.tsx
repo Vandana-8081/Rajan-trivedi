@@ -36,19 +36,19 @@ export default function PublicLifePage() {
     {
       icon: MessageCircleMore,
       color: "text-sp-red",
-      title: t("सुनना", "Listen"),
+      title: t("संवाद", "Listen"),
       text: t("गाँव की चौपाल में लोगों से सीधी बातचीत और उनकी रोज़मर्रा की दिक़्क़तों को समझना।", "Talking directly with people at village chaupals and understanding their everyday difficulties."),
     },
     {
       icon: Megaphone,
       color: "text-sp-green-dark",
-      title: t("आवाज़ उठाना", "Speak up"),
+      title: t("संघर्ष", "Speak up"),
       text: t("किसान, नौजवान, महिला और वंचित परिवारों के सवालों को खुलकर सामने रखना।", "Openly raising the questions of farmers, youth, women and deprived families."),
     },
     {
       icon: Users,
       color: "text-sp-red-dark",
-      title: t("जोड़ना", "Organise"),
+      title: t("संगठन", "Organise"),
       text: t("पीडीए और संविधान के संकल्प के साथ कार्यकर्ताओं को हर गाँव तक जोड़ना।", "Bringing workers together in every village around the PDA and the Constitution."),
     },
   ];

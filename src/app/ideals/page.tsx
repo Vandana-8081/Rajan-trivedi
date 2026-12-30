@@ -132,7 +132,7 @@ export default function IdealsPage() {
                       <div className="hidden sm:block mt-4">
                         <p className="flex items-center gap-2 text-sm font-semibold text-muted">
                           {quote && <Quote aria-hidden className="w-4 h-4 fill-sp-red text-sp-red" />}
-                          {quote ? (isEn ? "Quotation" : "कथन") : gistLabel}
+                          {quote ? (isEn ? "Quotation" : "अनमोल विचार") : gistLabel}
                         </p>
                         <blockquote className="mt-2 border-l-4 border-sp-red pl-4">
                           <p className="text-sm sm:text-base leading-relaxed text-ink-soft">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Download, IdCard, Image as ImageIcon, Mail, MapPin, MessageSquare, PenLine, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, Award, Download, IdCard, Image as ImageIcon, Mail, MapPin, MessageSquare, Users, type LucideIcon } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
@@ -16,6 +16,7 @@ function DirectCard({
   chips,
   href,
   cta,
+  second,
 }: {
   preview: ReactNode;
   previewHeight: string;
@@ -25,6 +26,7 @@ function DirectCard({
   chips: [LucideIcon, string][];
   href: string;
   cta: string;
+  second?: { href: string; label: string };
 }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-lg">
@@ -53,11 +55,17 @@ function DirectCard({
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-6">
+        <div className="mt-auto flex flex-wrap gap-3 pt-6">
           <Link href={href} className="inline-flex items-center gap-3 rounded-xl bg-sp-red px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-sp-red-dark">
             {cta}
             <ArrowRight className="h-4 w-4" />
           </Link>
+          {second && (
+            <Link href={second.href} className="inline-flex items-center gap-3 rounded-xl border border-sp-red px-6 py-3 text-sm font-bold text-sp-red transition-colors hover:bg-sp-red hover:text-white">
+              {second.label}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
       </div>
     </article>
@@ -82,18 +90,19 @@ export default function DirectCardsSection() {
           <DirectCard
             icon={IdCard}
             previewHeight="h-[25rem]"
-            title={t("अपने नाम से शुभकामनाएँ", "Greetings with your name")}
+            title={t("शुभकामनाएँ और युवा सम्मान", "Greetings & Youth Honours")}
             text={t(
-              "कोई त्योहार या अवसर चुनें, अपना नाम और फ़ोटो जोड़ें, और कार्ड अपने परिवार व गाँव के साथ साझा करें।",
-              "Choose a festival or occasion, add your name and photo, and share the card with your family and village.",
+              "त्योहार पर अपने नाम से शुभकामना कार्ड बनाएँ, या अपने गाँव की प्रतिभा के लिए युवा गौरव सम्मान पत्र तैयार करके साझा करें।",
+              "Send festival wishes in your own name, or honour a young achiever from your village with a Yuva Gaurav Samman card.",
             )}
             chips={[
-              [ImageIcon, t("अवसर चुनें", "Choose occasion")],
-              [PenLine, t("नाम और फ़ोटो जोड़ें", "Add name & photo")],
-              [Download, t("डाउनलोड या शेयर", "Download or share")],
+              [ImageIcon, t("त्योहार और पर्व", "Festivals & days")],
+              [Award, t("युवा गौरव सम्मान", "Yuva Gaurav Samman")],
+              [Download, t("डाउनलोड करें या भेजें", "Download or share")],
             ]}
             href="/e-card"
             cta={t("ई-कार्ड बनाएँ", "Make e-Card")}
+            second={{ href: "/e-card?tab=samman", label: t("सम्मान कार्ड", "Honour card") }}
             preview={
               <>
                 <img

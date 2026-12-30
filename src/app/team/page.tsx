@@ -76,7 +76,7 @@ export default function TeamPage() {
             </p>
             <nav aria-label="Breadcrumb" className="mt-5 flex items-center gap-2 text-sm text-white/70">
               <Link href="/" className="hover:text-white">
-                {isEn ? "Home" : "मुखपृष्ठ"}
+                {isEn ? "Home" : "होम"}
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
               <span>{isEn ? "Join Team" : "टीम से जुड़ें"}</span>
