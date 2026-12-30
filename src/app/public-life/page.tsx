@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight, Landmark, MapPin, Megaphone, MessageCircleMore, Users } from "lucide-react";
-import { campaignsData } from "@/data/campaigns";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
-import { campaignsEn } from "@/components/public-life/content";
 
 const wrap = "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8";
 const heading = "text-left font-serif text-3xl sm:text-4xl lg:text-[2.75rem] !leading-[1.4] text-ink";
@@ -34,9 +32,6 @@ export default function PublicLifePage() {
   const { lang } = useLanguage();
   const isEn = lang === "en";
   const t = (hi: string, en: string) => (isEn ? en : hi);
-  const item = campaignsData.campaigns.find((c) => c.id === "pranpatra")!;
-  const pranpatra = isEn ? campaignsEn.pranpatra : { ...item, title: item.title.replace(/^\d+\.\s*/, "") };
-
   const pillars = [
     {
       icon: MessageCircleMore,
@@ -148,14 +143,15 @@ export default function PublicLifePage() {
         <div className={`${wrap} grid gap-8 lg:grid-cols-[.38fr_.62fr] lg:items-center`}>
           <Reveal>
             <p className="font-serif text-7xl font-bold leading-none text-sp-red lg:text-8xl">2026</p>
-            <h2 className="mt-6 text-left font-serif text-3xl font-bold !leading-[1.3] text-ink md:text-4xl">{pranpatra.title}</h2>
+            <h2 className="mt-6 text-left font-serif text-3xl font-bold !leading-[1.3] text-ink md:text-4xl">{t("घर-घर जनसंपर्क अभियान", "Door-to-door outreach")}</h2>
             <p className={`${body} mt-4`}>
-              {pranpatra.summary}
-              {pranpatra.points?.length ? ` ${t("मुख्य वादे:", "Key promises:")} ${pranpatra.points.join("; ")}${t("।", ".")}` : ""}
-              {pranpatra.objective ? ` ${t("उद्देश्य:", "Objective:")} ${pranpatra.objective}` : ""}
+              {t(
+                "साथियों के साथ गली-मोहल्ले में पहुँचकर लोगों से मुलाक़ात, उनके हाथ में पर्चे देना और बैठकर बात करना। पेड़ की छाँव में बेंच पर बैठे बुज़ुर्ग हों या पास खड़े नौजवान, हर किसी तक संदेश पहुँचाने की कोशिश।",
+                "Visiting the neighbourhood with fellow workers, meeting people, handing them leaflets and stopping to talk. From an elder on a bench in the shade of a tree to the young people standing nearby, the effort is to reach everyone.",
+              )}
             </p>
           </Reveal>
-          <Photo src="/images/public-life-manifesto.jpg" alt={pranpatra.title} className="aspect-[4/3]" />
+          <Photo src="/images/public-life-manifesto.jpg" alt={t("लोगों को पर्चे बाँटते हुए जनसंपर्क", "Handing out leaflets during door-to-door outreach")} className="aspect-[4/3]" />
         </div>
       </section>
 
