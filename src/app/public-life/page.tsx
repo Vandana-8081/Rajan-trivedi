@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Landmark, MapPin, Megaphone, MessageCircleMore, Users } from "lucide-react";
+import { ArrowRight, MapPin, Megaphone, MessageCircleMore, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
 
@@ -143,15 +143,15 @@ export default function PublicLifePage() {
         <div className={`${wrap} grid gap-8 lg:grid-cols-[.38fr_.62fr] lg:items-center`}>
           <Reveal>
             <p className="font-serif text-7xl font-bold leading-none text-sp-red lg:text-8xl">2026</p>
-            <h2 className="mt-6 text-left font-serif text-3xl font-bold !leading-[1.3] text-ink md:text-4xl">{t("घर-घर जनसंपर्क अभियान", "Door-to-door outreach")}</h2>
+            <h2 className="mt-6 text-left font-serif text-3xl font-bold !leading-[1.3] text-ink md:text-4xl">{t("जन-जन से संवाद", "In touch with people")}</h2>
             <p className={`${body} mt-4`}>
               {t(
-                "साथियों के साथ गली-मोहल्ले में पहुँचकर लोगों से मुलाक़ात, उनके हाथ में पर्चे देना और बैठकर बात करना। पेड़ की छाँव में बेंच पर बैठे बुज़ुर्ग हों या पास खड़े नौजवान, हर किसी तक संदेश पहुँचाने की कोशिश।",
-                "Visiting the neighbourhood with fellow workers, meeting people, handing them leaflets and stopping to talk. From an elder on a bench in the shade of a tree to the young people standing nearby, the effort is to reach everyone.",
+                "लोगों के बीच पहुँचकर उनका हालचाल जानना, उनकी बात धैर्य से सुनना और अपनापन बनाए रखना। बुज़ुर्गों का आशीर्वाद और नौजवानों का साथ ही जनसेवा की असली ताक़त है। हर मुलाक़ात लोगों के सुख-दुख को करीब से समझने का अवसर देती है। यही आपसी भरोसा और जुड़ाव समाज के लिए निरंतर काम करते रहने की प्रेरणा बनता है।",
+                "Meeting people where they are, asking after their well-being, listening patiently and staying close to them. The blessings of elders and the support of the youth are the real strength of public service. Every meeting is a chance to understand people's joys and hardships up close. This mutual trust and bond is what inspires him to keep working for society.",
               )}
             </p>
           </Reveal>
-          <Photo src="/images/public-life-manifesto.jpg" alt={t("लोगों को पर्चे बाँटते हुए जनसंपर्क", "Handing out leaflets during door-to-door outreach")} className="aspect-[4/3]" />
+          <Photo src="/images/jansampark-bench.jpg" alt={t("लोगों को पर्चे बाँटते हुए जनसंपर्क", "Handing out leaflets during door-to-door outreach")} className="aspect-[4/3]" />
         </div>
       </section>
 
@@ -183,17 +183,10 @@ export default function PublicLifePage() {
                 )}
               </p>
             </div>
-            <div className="mt-8 flex gap-4 border-y border-line py-5">
-              <Landmark className="mt-1 h-5 w-5 shrink-0 text-sp-red" />
-              <div>
-                <p className="text-left text-sm font-bold text-ink">{t("राजनीतिक जुड़ाव", "Political affiliation")}</p>
-                <p className="mt-1 text-left text-sm text-ink-soft">{t("समाजवादी पार्टी · उत्तर प्रदेश", "Samajwadi Party · Uttar Pradesh")}</p>
-              </div>
-            </div>
           </Reveal>
           <div className="grid grid-cols-5 gap-3 lg:col-span-7 lg:gap-4">
             <Photo src="/images/office-meeting-netaji.jpg" alt={t("कार्यकर्ताओं के साथ बैठक", "Meeting with party workers")} className="col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[390px]" />
-            <Photo src="/images/akhilesh-yadav-office.jpg" alt={t("श्री अखिलेश यादव जी के साथ", "With Shri Akhilesh Yadav")} className="col-span-5 aspect-[823/1000] md:col-span-3 md:aspect-auto md:min-h-[285px]" />
+            <Photo src="/images/akhilesh-ji-office-close.jpg" alt={t("श्री अखिलेश यादव जी के साथ", "With Shri Akhilesh Yadav")} className="col-span-5 aspect-[2908/2520] md:col-span-3 md:aspect-auto md:min-h-[285px]" />
             <Photo src="/images/journey/slide-7.jpg" position="object-center md:object-[80%_30%]" alt={t("श्री शिवपाल सिंह यादव जी के साथ", "With Shri Shivpal Singh Yadav")} className="col-span-5 aspect-[1000/892] md:col-span-2 md:aspect-auto md:min-h-[285px]" />
           </div>
         </div>
@@ -226,7 +219,7 @@ export default function PublicLifePage() {
       <section className="pb-14 lg:pb-20">
         <div className={wrap}>
           <div className="grid overflow-hidden rounded-3xl border border-line bg-cream shadow-lg lg:grid-cols-[1.4fr_1fr]">
-            <Photo src="/images/padyatra-campaign.jpg" alt={t("पदयात्रा में कार्यकर्ताओं का जोश", "Workers on a foot march")} className="min-h-[300px] !rounded-none !shadow-none lg:min-h-[470px]" />
+            <Photo src="/images/padyatra-road.jpg" alt={t("पदयात्रा में कार्यकर्ताओं का जोश", "Workers on a foot march")} className="min-h-[300px] !rounded-none !shadow-none lg:min-h-[470px]" />
             <Reveal className="flex flex-col justify-center p-7 sm:p-10">
               <MapPin className="h-6 w-6 text-sp-green-dark" />
               <h2 className="mt-5 text-left font-serif text-3xl font-bold !leading-[1.3] text-ink sm:text-4xl">

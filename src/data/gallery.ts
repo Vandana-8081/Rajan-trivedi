@@ -28,7 +28,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   { src: "/images/138697692_enhanced.jpg", width: 1000, height: 750, category: "campaign", hi: "खुली जीप में जनसंपर्क रोड शो", en: "Road show in an open jeep" },
   { src: "/images/padyatra-campaign.jpg", width: 1000, height: 750, category: "campaign", hi: "पदयात्रा में कार्यकर्ताओं का जोश", en: "Workers on a foot march" },
   { src: "/images/123244502_enhanced.jpg", width: 1000, height: 934, category: "campaign", hi: "साइकिल के साथ कार्यकर्ता", en: "With party workers and a bicycle" },
-  { src: "/images/door-to-door-manifesto.jpg", width: 1000, height: 750, category: "campaign", hi: "घर-घर प्रणपत्र अभियान", en: "Door-to-door manifesto campaign" },
+  { src: "/images/jansampark-bench.jpg", width: 1000, height: 750, category: "campaign", hi: "घर-घर प्रणपत्र अभियान", en: "Door-to-door manifesto campaign" },
   { src: "/images/119743547_enhanced.jpg", width: 750, height: 1000, category: "campaign", hi: "कार्यकर्ताओं के साथ प्रदर्शन", en: "Demonstration with party workers" },
   { src: "/images/473177930_enhanced.jpg", width: 1000, height: 750, category: "campaign", hi: "झंडों के बीच कार्यकर्ताओं के साथ", en: "With workers amid party flags" },
   { src: "/images/473432230_enhanced.jpg", width: 1000, height: 750, category: "campaign", hi: "जनसंपर्क के दौरान स्वागत", en: "A welcome during outreach" },

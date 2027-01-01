@@ -9,7 +9,7 @@ import { teamData } from "@/data/team";
 
 // bento में क्रम के हिसाब से हर फ़ोटो की जगह
 const tiles = [
-  { src: "/images/door-to-door-manifesto.jpg", span: "col-span-2 row-span-2" },
+  { src: "/images/jansampark-bench.jpg", span: "col-span-2 row-span-2" },
   { src: "/images/padyatra-campaign.jpg", span: "" },
   { src: "/images/123244502_enhanced.jpg", span: "lg:row-span-2" },
   { src: "/images/event-lamp-lighting.jpg", span: "" },

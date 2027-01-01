@@ -90,7 +90,7 @@ export const mediaData = {
     {
       title: "घर-घर प्रणपत्र अभियान",
       caption: "बुजुर्गों और परिवारों तक पार्टी की नीतियाँ पहुँचाते हुए।",
-      image: "/images/door-to-door-manifesto.jpg",
+      image: "/images/jansampark-bench.jpg",
       category: "अभियान",
     },
     {

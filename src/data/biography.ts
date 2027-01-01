@@ -84,8 +84,8 @@ export const biographyData = {
     },
     {
       date: "30 अक्टूबर 2026",
-      title: "बक्सर धाम में श्री शिवपाल सिंह यादव का स्वागत",
-      description: "माँ चंद्रिका देवी धाम मार्ग पर कार्यकर्ताओं के स्वागत का आह्वान।",
+      title: "बक्सर में श्री शिवपाल सिंह यादव का स्वागत",
+      description: "बक्सर मार्ग पर कार्यकर्ताओं के स्वागत का आह्वान।",
       sourceLabel: "Facebook पोस्ट",
       sourceUrl: "https://www.facebook.com/photo/?fbid=1754380153365075",
     },

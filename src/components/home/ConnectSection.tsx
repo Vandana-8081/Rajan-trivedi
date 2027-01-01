@@ -32,7 +32,7 @@ const cards = [
     en: ["Organisation Meeting", "Sitting with party workers to discuss the organisation and local issues."],
   },
   {
-    image: "/images/door-to-door-manifesto.jpg",
+    image: "/images/jansampark-bench.jpg",
     icon: Megaphone,
     hi: ["घर-घर प्रणपत्र अभियान", "बुजुर्गों और परिवारों तक पार्टी की नीतियाँ और वादे पहुँचाना।"],
     en: ["Door-to-Door Manifesto", "Taking the party’s policies and promises to elders and families."],

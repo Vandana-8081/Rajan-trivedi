@@ -42,9 +42,9 @@ const activities = [
   },
   {
     titleHi: "शिवपाल सिंह यादव की यात्रा का आयोजन",
-    descHi: "30 अक्टूबर को लखनऊ से माँ चंद्रिका देवी धाम, बक्सर तक भव्य स्वागत एवं दर्शन-पूजन कार्यक्रम का आयोजन।",
+    descHi: "30 अक्टूबर को लखनऊ से बक्सर तक भव्य स्वागत कार्यक्रम का आयोजन।",
     titleEn: "Shivpal Singh Yadav’s Yatra",
-    descEn: "Organized the grand welcome and darshan-pujan programme from Lucknow to Maa Chandrika Devi Dham, Buxar.",
+    descEn: "Organised a grand welcome programme from Lucknow to Buxar.",
   },
 ];
 
@@ -191,9 +191,9 @@ export default function AboutPage() {
           </div>
 
           <Reveal>
-            <dl className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
+            <dl className="mt-12 flex flex-wrap gap-px overflow-hidden rounded-xl border border-line bg-line">
               {facts.map((fact) => (
-                <div key={fact.label} className="bg-white p-5">
+                <div key={fact.label} className="grow basis-full bg-white p-5 sm:basis-[calc(50%-1px)] lg:basis-[calc(33.333%-1px)]">
                   <dt className="text-xs text-muted">{fact.label}</dt>
                   <dd className="mt-1 font-semibold leading-snug text-ink">{fact.value}</dd>
                 </div>

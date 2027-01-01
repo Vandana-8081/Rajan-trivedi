@@ -30,7 +30,7 @@ export const campaignsEn: Record<
     tag: "Public Outreach Yatra",
     date: "30 Oct 2026",
     lead: "Chief Guest: Shri Shivpal Singh Yadav",
-    title: "Maa Chandrika Devi Dham, Buxar Welcome Yatra",
+    title: "Grand Welcome Yatra in Buxar",
     summary: "Grand welcome by workers along the route during National General Secretary Shri Shivpal Singh Yadav’s visit to Buxar.",
     objective: "Unite the organization at every stop and energize workers.",
   },
@@ -55,6 +55,6 @@ export const campaignsEn: Record<
 export const routeStopsEn = [
   { time: "9:20 AM", place: "Bani & Korari" },
   { time: "9:55 AM", place: "Achalganj & Lalkuan" },
-  { time: "11:00 AM", place: "Maa Chandrika Devi Dham, Buxar" },
+  { time: "11:00 AM", place: "Buxar" },
   { time: "1:00 PM", place: "Mateshwar Temple, Maurawan" },
 ];

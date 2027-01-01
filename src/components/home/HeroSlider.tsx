@@ -1,18 +1,39 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { LoopTrack, useLoop } from "@/components/home/loop";
 
+// मोबाइल / खड़ी स्क्रीन पर सिर्फ़ पहली स्लाइड, desktop पर सभी चार
+const TALL = "(max-aspect-ratio: 1/1)";
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
 export default function HeroSlider() {
+  const [count, setCount] = useState(4);
+
+  useEffect(() => {
+    const query = window.matchMedia(TALL);
+    const update = () => setCount(query.matches ? 1 : 4);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // गिनती बदलने पर स्लाइडर पहली स्लाइड से दोबारा शुरू हो
+  return <Slider key={count} count={count} />;
+}
+
+function Slider({ count }: { count: number }) {
   const { lang } = useLanguage();
   const isEn = lang === "en";
-  const loop = useLoop(4, 7000, false);
+  const loop = useLoop(count, count > 1 ? 7000 : 2 ** 31 - 1, false);
+  const slides = Array.from({ length: count }, (_, i) => i);
 
   return (
     <section className="relative surface-cream overflow-hidden min-h-[520px] h-[calc(100svh-64px)] lg:h-[calc(100svh-72px)] [@media(max-aspect-ratio:3/4)]:h-[177.68vw] [@media(min-aspect-ratio:1001/1000)]:!min-h-0 [@media(min-aspect-ratio:1001/1000)]:!h-[calc(100svh-78px)] flex flex-col justify-between">
       <LoopTrack
-        items={[0, 1, 2, 3]}
+        items={slides}
         loop={loop}
         className="absolute inset-0 [--w:100%]"
         render={(slide, _index, copy) => {
@@ -32,40 +53,18 @@ export default function HeroSlider() {
                 />
               </picture>
             )}
-            {slide === 1 && (
+            {slide >= 1 && (
               <picture>
-                {/* Phones and other tall screens get the stacked version so every photo stays large */}
-                <source media="(max-aspect-ratio: 3/4)" srcSet="/images/hero-leaders-banner-phone.jpg?v=2" />
-                <source media="(max-aspect-ratio: 1/1)" srcSet="/images/hero-leaders-banner-mobile.jpg?v=2" />
-                <source media="(min-aspect-ratio: 19/10)" srcSet="/images/hero-leaders-banner-wide.jpg?v=5" />
+                {/* मोबाइल पर ये banner download भी न हों */}
+                <source media={TALL} srcSet={BLANK} />
                 <img
-                  src="/images/hero-leaders-banner.jpg?v=2"
+                  src={`/images/hero-slide${slide + 2}.jpg?v=19`}
                   alt={
                     isEn
-                      ? "Rajan Trivedi with Mulayam Singh Yadav, Akhilesh Yadav and Shivpal Singh Yadav"
-                      : "मुलायम सिंह यादव, अखिलेश यादव और शिवपाल सिंह यादव के साथ राजन त्रिवेदी"
+                      ? `Rajan Trivedi with ${["Akhilesh Yadav", "Mulayam Singh Yadav", "Shivpal Singh Yadav"][slide - 1]}`
+                      : `${["अखिलेश यादव", "मुलायम सिंह यादव", "शिवपाल सिंह यादव"][slide - 1]} के साथ राजन त्रिवेदी`
                   }
-                  className="absolute inset-0 h-full w-full bg-[#f5f4f4] object-contain [@media(min-aspect-ratio:19/10)]:object-cover [@media(max-aspect-ratio:1/1)]:bg-[#f4eef0] [@media(max-aspect-ratio:1/1)]:object-bottom [@media(max-aspect-ratio:3/4)]:!object-cover pointer-events-none select-none"
-                />
-              </picture>
-            )}
-            {slide === 2 && (
-              <picture>
-                <source media="(max-aspect-ratio: 1/1)" srcSet="/images/hero-slide3-mobile.jpg?v=17" />
-                <img
-                  src="/images/hero-slide3.jpg?v=17"
-                  alt={isEn ? "Rajan Trivedi" : "राजन त्रिवेदी"}
-                  className="absolute inset-0 h-full w-full bg-[#f8f7f8] object-cover object-bottom pointer-events-none select-none"
-                />
-              </picture>
-            )}
-            {slide === 3 && (
-              <picture>
-                <source media="(max-aspect-ratio: 1/1)" srcSet="/images/hero-slide4-mobile.jpg?v=17" />
-                <img
-                  src="/images/hero-slide4.jpg?v=17"
-                  alt={isEn ? "Rajan Trivedi" : "राजन त्रिवेदी"}
-                  className="absolute inset-0 h-full w-full bg-[#fff7f0] object-cover object-bottom pointer-events-none select-none"
+                  className="absolute inset-0 h-full w-full bg-[#fef5eb] object-cover object-bottom pointer-events-none select-none"
                 />
               </picture>
             )}
@@ -98,6 +97,9 @@ export default function HeroSlider() {
         }}
       />
 
+      {/* एक ही स्लाइड हो तो तीर और बिंदु न दिखें */}
+      {count > 1 && (
+        <>
       {/* Carousel Controls */}
       <button
         type="button"
@@ -118,7 +120,7 @@ export default function HeroSlider() {
 
       {/* Dots */}
       <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center gap-2 pb-4">
-        {[0, 1, 2, 3].map((idx) => (
+        {slides.map((idx) => (
           <button
             key={idx}
             type="button"
@@ -130,6 +132,8 @@ export default function HeroSlider() {
           />
         ))}
       </div>
+        </>
+      )}
 
     </section>
   );
