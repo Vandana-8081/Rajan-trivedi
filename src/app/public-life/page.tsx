@@ -105,8 +105,8 @@ export default function PublicLifePage() {
             <div className="mt-7 h-px max-w-sm bg-line" />
             <p className={`${body} mt-6 max-w-lg`}>
               {t(
-                "नहर में पानी, अस्पताल में डॉक्टर, टूटा गढ़ेवा पुल और युवाओं का रोज़गार: भगवंत नगर के ऐसे बुनियादी सवालों को लोगों के बीच जाकर सुनना और उठाना इस सार्वजनिक काम का अहम हिस्सा है।",
-                "Water in the canals, doctors in the hospital, the broken Gadhewa bridge and jobs for the young: hearing and raising such basic questions of Bhagwant Nagar among the people is central to this public work.",
+                "किसान का हक़, युवाओं का रोज़गार, महिलाओं का सम्मान और सबके लिए न्याय: ऐसे बुनियादी सवालों को लोगों के बीच जाकर सुनना और उठाना इस सार्वजनिक काम का अहम हिस्सा है।",
+                "Farmers’ rights, jobs for the young, respect for women and justice for all: hearing and raising such basic questions among the people is central to this public work.",
               )}
             </p>
           </Reveal>
@@ -172,14 +172,14 @@ export default function PublicLifePage() {
               </p>
               <p>
                 {t(
-                  "श्रद्धेय मुलायम सिंह यादव जी की समाजवादी परंपरा से प्रेरित होकर वे राष्ट्रीय अध्यक्ष श्री अखिलेश यादव जी के संदेश क्षेत्र तक पहुँचाने में सक्रिय हैं।",
-                  "Inspired by the socialist tradition of Shri Mulayam Singh Yadav ji, he is active in taking National President Shri Akhilesh Yadav ji’s messages to the area.",
+                  "श्रद्धेय मुलायम सिंह यादव जी की समाजवादी परंपरा से प्रेरित होकर वे राष्ट्रीय अध्यक्ष श्री अखिलेश यादव जी के संदेश जन-जन तक पहुँचाने में सक्रिय हैं।",
+                  "Inspired by the socialist tradition of Shri Mulayam Singh Yadav ji, he is active in taking National President Shri Akhilesh Yadav ji’s messages to the people.",
                 )}
               </p>
               <p>
                 {t(
-                  "राष्ट्रीय महासचिव श्री शिवपाल सिंह यादव जी के मार्गदर्शन में बक्सर धाम व पूरे क्षेत्र में संगठन को मज़बूत करना उनके काम का हिस्सा है।",
-                  "Under the guidance of National General Secretary Shri Shivpal Singh Yadav ji, strengthening the organisation around Buxar Dham and across the area is part of his work.",
+                  "राष्ट्रीय महासचिव श्री शिवपाल सिंह यादव जी के मार्गदर्शन में संगठन को मज़बूत करना उनके काम का हिस्सा है।",
+                  "Under the guidance of National General Secretary Shri Shivpal Singh Yadav ji, strengthening the organisation is part of his work.",
                 )}
               </p>
             </div>
@@ -187,7 +187,7 @@ export default function PublicLifePage() {
               <Landmark className="mt-1 h-5 w-5 shrink-0 text-sp-red" />
               <div>
                 <p className="text-left text-sm font-bold text-ink">{t("राजनीतिक जुड़ाव", "Political affiliation")}</p>
-                <p className="mt-1 text-left text-sm text-ink-soft">{t("समाजवादी पार्टी · 166 भगवंत नगर, उन्नाव", "Samajwadi Party · 166 Bhagwant Nagar, Unnao")}</p>
+                <p className="mt-1 text-left text-sm text-ink-soft">{t("समाजवादी पार्टी · उत्तर प्रदेश", "Samajwadi Party · Uttar Pradesh")}</p>
               </div>
             </div>
           </Reveal>

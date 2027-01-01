@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Rajan Trivedi",
     short_name: "Rajan Trivedi",
-    description: "Rajan Trivedi, Samajwadi Party, 166 Bhagwant Nagar, Unnao",
+    description: "Rajan Trivedi, Samajwadi Party, Uttar Pradesh",
     start_url: "/",
     scope: "/",
     display: "standalone",

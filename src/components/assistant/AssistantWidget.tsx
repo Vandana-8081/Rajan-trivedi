@@ -7,7 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
-const LINK = /(https?:\/\/[^\s,।]+[^\s,।.)]|\/(?:about|public-life|ideals|vision-2027|media|e-card|team|contact)\b)/g;
+const LINK = /(https?:\/\/[^\s,।]+[^\s,।.)]|\/(?:about|public-life|ideals|media|e-card|team|contact)\b)/g;
 
 /** जवाब में आए पेज और वेब पते क्लिक करने लायक बनाता है */
 function Linked({ text, onNavigate }: { text: string; onNavigate: () => void }) {

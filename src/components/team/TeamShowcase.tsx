@@ -36,7 +36,7 @@ export default function TeamShowcase() {
           </h2>
           <p className="mt-4 !text-center text-base leading-8 text-ink-soft sm:text-lg">
             {isEn
-              ? "Change in Bhagwant Nagar is only possible with the participation of every village, booth, and family. Join Team Rajan Trivedi and become the voice of your village."
+              ? "Change in Uttar Pradesh is only possible with the participation of every village, booth, and family. Join Team Rajan Trivedi and become the voice of your village."
               : teamData.invitation.join(" ")}
           </p>
           <a href="#register" className="mt-6 inline-flex items-center gap-2 rounded-full bg-sp-red px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-sp-red-dark">

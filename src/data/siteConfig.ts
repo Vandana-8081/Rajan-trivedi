@@ -2,14 +2,13 @@ import { NavLink, SocialChannel } from "@/types";
 
 export const siteConfig = {
   leaderName: "राजन त्रिवेदी",
-  constituency: "166 भगवंत नगर विधानसभा, उन्नाव",
   party: "समाजवादी पार्टी",
-  tagline: "ग्राम ससान से, भगवंत नगर के लिए।",
+  tagline: "ग्राम ससान से, जनसेवा के लिए।",
   copyright: "© 2026 राजन त्रिवेदी। सर्वाधिकार सुरक्षित।",
   seo: {
     title: "Rajan Trivedi Official Website | SP Leader, Unnao",
     description:
-      "Official website of Rajan Trivedi, Samajwadi Party leader from Sasan village, active in 166 Bhagwant Nagar, Unnao. Know his work and priorities.",
+      "Official website of Rajan Trivedi, Samajwadi Party leader from Sasan village, from Unnao, Uttar Pradesh. Know his work and priorities.",
     keywords: [
       "Rajan Trivedi",
       "Rajan Trivedi SP Leader",
@@ -27,7 +26,6 @@ export const siteConfig = {
     { label: "ब्लॉग", href: "/blogs" },
     { label: "हमारे आदर्श", href: "/ideals" },
     { label: "शुभकामनाएँ", href: "/e-card" },
-    // { label: "विज़न 2027", href: "/vision-2027" },
     { label: "मीडिया", href: "/media" },
     { label: "टीम से जुड़ें", href: "/team" },
     { label: "संपर्क", href: "/contact" },
@@ -40,7 +38,6 @@ export const siteConfig = {
     { label: "परिचय", href: "/about" },
     { label: "जनजीवन", href: "/public-life" },
     { label: "हमारे आदर्श", href: "/ideals" },
-    // { label: "विज़न 2027", href: "/vision-2027" },
      { label: "शुभकामनाएँ", href: "/e-card" },
     { label: "मीडिया", href: "/media" },
     { label: "ब्लॉग", href: "/blogs" },

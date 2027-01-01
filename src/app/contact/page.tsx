@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { MapPin, Building2, CheckCircle2, AlertCircle, Send, Share2 } from "lucide-react";
+import { MapPin, CheckCircle2, AlertCircle, Send, Share2 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -127,19 +127,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-line p-5 shadow-sm flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-sp-green/10 text-sp-green-dark flex items-center justify-center shrink-0">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                    {isEn ? "Constituency" : "विधानसभा क्षेत्र"}
-                  </p>
-                  <p className="text-sm font-medium text-ink mt-1">
-                    {isEn ? "166 Bhagwant Nagar Assembly, Unnao" : siteConfig.constituency}
-                  </p>
-                </div>
-              </div>
 
               <div className="bg-white rounded-2xl border border-line p-5 shadow-sm space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">

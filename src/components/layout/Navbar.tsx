@@ -14,7 +14,6 @@ const navLabelsEn: Record<string, string> = {
    "/blogs": "Blogs",
   "/ideals": "Our Ideals",
    "/e-card": "E-Card",
-  // "/vision-2027": "Vision 2027",
   "/media": "Media",
   "/team": "Join Team",
   "/contact": "Contact",

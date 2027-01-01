@@ -44,7 +44,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
-  description: "Samajwadi Party leader from Sasan village, Unnao, active in the 166 Bhagwant Nagar assembly constituency.",
+  description: "Samajwadi Party leader from Sasan village, Unnao, Uttar Pradesh.",
   knowsAbout: ["Agriculture and irrigation", "Youth and education", "Public health", "Rural development", "Social justice"],
   name: SITE_NAME,
   alternateName: "राजन त्रिवेदी",

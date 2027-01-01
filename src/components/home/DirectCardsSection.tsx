@@ -78,7 +78,6 @@ export default function DirectCardsSection() {
   const t = (hi: string, en: string) => (isEn ? en : hi);
 
   const details = [
-    [t("विधानसभा क्षेत्र", "Constituency"), t(siteConfig.constituency, "166 Bhagwant Nagar Assembly, Unnao")],
     [t("पार्टी", "Party"), t(siteConfig.party, "Samajwadi Party")],
     [t("स्थान", "Location"), t("ग्राम ससान, बीघापुर, उन्नाव, उत्तर प्रदेश", "Sasan village, Bighapur, Unnao, Uttar Pradesh")],
   ];
@@ -147,7 +146,7 @@ export default function DirectCardsSection() {
             preview={
               <div className="p-5 pb-11 pl-6 sm:pb-5">
                 <p className="border-b border-white/20 pb-3 text-left text-sm font-bold uppercase tracking-wide text-[#e9c46a]">
-                  {t("भगवंत नगर 166 · संपर्क", "Bhagwant Nagar 166 · Connect")}
+                  {t("राजन त्रिवेदी · संपर्क", "Rajan Trivedi · Connect")}
                 </p>
                 <dl className="mt-3 space-y-2">
                   {details.map(([label, value]) => (

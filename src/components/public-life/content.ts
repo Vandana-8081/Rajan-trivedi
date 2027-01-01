@@ -5,7 +5,7 @@ export const campaignsEn: Record<
   { tag: string; date: string; lead: string; title: string; summary: string; points?: string[]; objective: string; ctaLabel?: string }
 > = {
   pranpatra: {
-    tag: "Assembly Election 2027",
+    tag: "Manifesto Campaign",
     date: "Since 26 Nov 2026",
     lead: "Shri Akhilesh Yadav",
     title: "Resolve for 2027, PDA’s Manifesto",
@@ -23,7 +23,7 @@ export const campaignsEn: Record<
     lead: "With PDA Prahari",
     title: "Save Vote, Save Constitution",
     summary: "Awareness drive urging eligible citizens to verify and add missing names in the draft electoral roll.",
-    objective: "Ensure no eligible voter in Bhagwant Nagar is left off the voter list.",
+    objective: "Ensure no eligible voter is left off the voter list.",
     ctaLabel: "Check your name on the voter list",
   },
   "buxar-yatra": {

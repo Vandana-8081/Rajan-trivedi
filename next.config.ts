@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/parichay", destination: "/about", permanent: true },
       { source: "/abhiyan", destination: "/public-life", permanent: true },
+      { source: "/vision-2027", destination: "/about", permanent: true },
       // युवा गौरव सम्मान अब ई-कार्ड पेज का एक टैब है
       { source: "/baiswara-gaurav-samman", destination: "/e-card?tab=samman", permanent: true },
       { source: "/en/baiswara-gaurav-samman", destination: "/e-card?tab=samman&lang=en", permanent: true },

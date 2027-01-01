@@ -69,7 +69,7 @@ export default function TeamPage() {
         <div className="relative z-10 px-6 pb-8 pt-4 text-white sm:px-10 lg:absolute lg:inset-y-0 lg:right-[2%] lg:flex lg:w-[34%] lg:items-center lg:px-8">
           <div className="w-full">
             <h1 className="text-left font-serif text-3xl !leading-[1.3] !text-white sm:text-4xl lg:text-5xl">
-              {isEn ? "Stronger Booths, Stronger Bhagwant Nagar" : teamData.hero.title}
+              {isEn ? "Stronger Booths, Stronger Party" : teamData.hero.title}
             </h1>
             <p className="mt-4 !text-left leading-7 text-white/80">
               {isEn ? "Join Team Rajan Trivedi. Your village, your booth, your responsibility." : teamData.hero.subtitle}

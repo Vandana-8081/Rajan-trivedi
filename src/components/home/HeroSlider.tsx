@@ -7,12 +7,12 @@ import { LoopTrack, useLoop } from "@/components/home/loop";
 export default function HeroSlider() {
   const { lang } = useLanguage();
   const isEn = lang === "en";
-  const loop = useLoop(2, 7000, false);
+  const loop = useLoop(4, 7000, false);
 
   return (
     <section className="relative surface-cream overflow-hidden min-h-[520px] h-[calc(100svh-64px)] lg:h-[calc(100svh-72px)] [@media(max-aspect-ratio:3/4)]:h-[177.68vw] [@media(min-aspect-ratio:1001/1000)]:!min-h-0 [@media(min-aspect-ratio:1001/1000)]:!h-[calc(100svh-78px)] flex flex-col justify-between">
       <LoopTrack
-        items={[0, 1]}
+        items={[0, 1, 2, 3]}
         loop={loop}
         className="absolute inset-0 [--w:100%]"
         render={(slide, _index, copy) => {
@@ -46,6 +46,26 @@ export default function HeroSlider() {
                       : "मुलायम सिंह यादव, अखिलेश यादव और शिवपाल सिंह यादव के साथ राजन त्रिवेदी"
                   }
                   className="absolute inset-0 h-full w-full bg-[#f5f4f4] object-contain [@media(min-aspect-ratio:19/10)]:object-cover [@media(max-aspect-ratio:1/1)]:bg-[#f4eef0] [@media(max-aspect-ratio:1/1)]:object-bottom [@media(max-aspect-ratio:3/4)]:!object-cover pointer-events-none select-none"
+                />
+              </picture>
+            )}
+            {slide === 2 && (
+              <picture>
+                <source media="(max-aspect-ratio: 1/1)" srcSet="/images/hero-slide3-mobile.jpg?v=17" />
+                <img
+                  src="/images/hero-slide3.jpg?v=17"
+                  alt={isEn ? "Rajan Trivedi" : "राजन त्रिवेदी"}
+                  className="absolute inset-0 h-full w-full bg-[#f8f7f8] object-cover object-bottom pointer-events-none select-none"
+                />
+              </picture>
+            )}
+            {slide === 3 && (
+              <picture>
+                <source media="(max-aspect-ratio: 1/1)" srcSet="/images/hero-slide4-mobile.jpg?v=17" />
+                <img
+                  src="/images/hero-slide4.jpg?v=17"
+                  alt={isEn ? "Rajan Trivedi" : "राजन त्रिवेदी"}
+                  className="absolute inset-0 h-full w-full bg-[#fff7f0] object-cover object-bottom pointer-events-none select-none"
                 />
               </picture>
             )}
@@ -98,7 +118,7 @@ export default function HeroSlider() {
 
       {/* Dots */}
       <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center gap-2 pb-4">
-        {[0, 1].map((idx) => (
+        {[0, 1, 2, 3].map((idx) => (
           <button
             key={idx}
             type="button"

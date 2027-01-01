@@ -3,7 +3,7 @@ import { QuickFact, TimelineMilestone } from "@/types";
 export const biographyData = {
   hero: {
     title: "ससान की मिट्टी, समाजवाद की राह",
-    subtitle: "गाँव से जुड़ी पहचान, समाजवादी विचार में आस्था और भगवंत नगर के लिए लगातार सक्रियता।",
+    subtitle: "गाँव से जुड़ी पहचान, समाजवादी विचार में आस्था और जनसेवा के लिए लगातार सक्रियता।",
     image: "/images/akhilesh-yadav-office.jpg",
   },
   roots: {
@@ -16,7 +16,6 @@ export const biographyData = {
     { label: "नाम", value: "राजन त्रिवेदी" },
     { label: "जन्मदिन", value: "6 जून" },
     { label: "पैतृक गाँव", value: "ग्राम ससान, पोस्ट बेहटा भवानी, तहसील बीघापुर, ज़िला उन्नाव" },
-    { label: "विधानसभा", value: "166 भगवंत नगर" },
     { label: "दल", value: "समाजवादी पार्टी" },
     { label: "शिक्षा", value: "लखनऊ विश्वविद्यालय" },
   ] as QuickFact[],
@@ -44,13 +43,13 @@ export const biographyData = {
     {
       title: "श्री अखिलेश यादव का नेतृत्व",
       description:
-        "राष्ट्रीय अध्यक्ष श्री अखिलेश यादव जी की जनसभाएँ और संदेश लाइव प्रसारण के माध्यम से क्षेत्र के हर मोबाइल तक पहुँचाना।",
+        "राष्ट्रीय अध्यक्ष श्री अखिलेश यादव जी की जनसभाएँ और संदेश लाइव प्रसारण के माध्यम से हर मोबाइल तक पहुँचाना।",
       image: "/images/akhilesh-yadav-office.jpg",
     },
     {
       title: "श्री शिवपाल सिंह यादव का स्नेह",
       description:
-        "राष्ट्रीय महासचिव श्री शिवपाल सिंह यादव जी के मार्गदर्शन में बक्सर धाम व पूरे क्षेत्र में संगठन को मज़बूत करना।",
+        "राष्ट्रीय महासचिव श्री शिवपाल सिंह यादव जी के मार्गदर्शन में संगठन को मज़बूत करना।",
       image: "/images/735776478_enhanced.jpg",
     },
   ],
@@ -64,8 +63,8 @@ export const biographyData = {
     },
     {
       date: "सितंबर 2020",
-      title: "उन्नाव व भगवंत नगर के लिए @Rajan4unnao",
-      description: "विधानसभा और जनपद के मुद्दों को समर्पित हैंडल की शुरुआत।",
+      title: "X पर @Rajan4unnao",
+      description: "जनमुद्दों को समर्पित हैंडल की शुरुआत।",
       sourceLabel: "@Rajan4unnao",
       sourceUrl: "https://x.com/Rajan4unnao",
     },

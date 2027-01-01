@@ -88,7 +88,7 @@ export default function JourneySlider() {
                     Inspired by the timeless socialist ideals of Shraddhey Mulayam Singh Yadav ji ‘Netaji’, Rajan Trivedi’s journey is rooted in standing with farmers, youth, and every underserved family with dignity and courage.
                   </p>
                   <p>
-                    Guided by the visionary leadership of National President Shri Akhilesh Yadav ji and the affectionate mentorship of Shri Shivpal Singh Yadav ji, he is strengthening organization across every village and booth of 166 Bhagwant Nagar to carry forward the resolve of PDA, social justice, and public service.
+                    Guided by the visionary leadership of National President Shri Akhilesh Yadav ji and the affectionate mentorship of Shri Shivpal Singh Yadav ji, he is strengthening organization across every village and booth to carry forward the resolve of PDA, social justice, and public service.
                   </p>
                 </>
               ) : (
@@ -97,7 +97,7 @@ export default function JourneySlider() {
                     श्रद्धेय मुलायम सिंह यादव ‘नेताजी’ की समाजवादी परंपरा और संघर्षशील विरासत से प्रेरित होकर राजन त्रिवेदी ने किसान, नौजवान, महिला और हर वंचित परिवार के सम्मान व अधिकारों की लड़ाई को अपना संकल्प बनाया है।
                   </p>
                   <p>
-                    राष्ट्रीय अध्यक्ष श्री अखिलेश यादव जी के दूरदर्शी नेतृत्व और राष्ट्रीय महासचिव श्री शिवपाल सिंह यादव जी के अभिभावकवत मार्गदर्शन में वे 166 भगवंत नगर विधानसभा के हर गाँव, चौपाल और बूथ तक संगठन को मज़बूत करते हुए पीडीए, संविधान और जनसेवा के संदेश को जन-जन तक पहुँचा रहे हैं।
+                    राष्ट्रीय अध्यक्ष श्री अखिलेश यादव जी के दूरदर्शी नेतृत्व और राष्ट्रीय महासचिव श्री शिवपाल सिंह यादव जी के अभिभावकवत मार्गदर्शन में वे हर गाँव, चौपाल और बूथ तक संगठन को मज़बूत करते हुए पीडीए, संविधान और जनसेवा के संदेश को जन-जन तक पहुँचा रहे हैं।
                   </p>
                 </>
               )}

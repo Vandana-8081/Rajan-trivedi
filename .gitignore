@@ -17,3 +17,8 @@ public/images/public-life/roadside-welcome.jpg
 public/images/public-life/village-gathering.jpg
 public/images/public-life/village-group.jpg
 public/images/public-life/waving.jpg
+
+# Cloudflare
+.open-next/
+.wrangler/
+.dev.vars

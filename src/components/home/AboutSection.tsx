@@ -9,13 +9,13 @@ import { Reveal } from "@/components/home/motion";
 
 const introParagraphsEn = [
   "Rajan Trivedi belongs to Sasan village near Behta Bhawani in Bighapur, Unnao. Inspired by the socialist legacy of Dr. Ram Manohar Lohia, Loknayak Jayaprakash Narayan, and Netaji Mulayam Singh Yadav, he serves the people under the leadership of Shri Akhilesh Yadav and the guidance of Shri Shivpal Singh Yadav.",
-  "In the 166 Bhagwant Nagar assembly constituency, his focus remains on real public needs such as irrigation water for farmers, doctors at local hospitals, the Gadhewa bridge, and jobs for youth, alongside taking the message of PDA and constitutional dignity to every household.",
+  "His focus remains on real public concerns such as farmers’ rights, better healthcare and jobs for youth, alongside taking the message of PDA and constitutional dignity to every household.",
 ];
 
 const pillarsEn = [
   {
     title: "Roots in Baiswara",
-    text: "Standing beside farmers and families in every joy and struggle across Sasan and Bhagwant Nagar.",
+    text: "Standing beside farmers and families in every joy and struggle across villages and towns.",
   },
   {
     title: "PDA and Constitution",

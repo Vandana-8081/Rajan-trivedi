@@ -13,7 +13,6 @@ const footerLinkLabelsEn: Record<string, string> = {
   "/blogs": "Blogs",
   "/ideals": "Our Ideals",
   "/e-card": "E-Card",
-  // "/vision-2027": "Vision 2027",
   "/media": "Media",
   "/team": "Join Team",
   "/contact": "Contact",
@@ -165,7 +164,7 @@ export default function Footer() {
                   href="/contact"
                   className="hover:text-white underline-offset-4 hover:underline transition-colors"
                 >
-                  {isEn ? "166 Bhagwant Nagar · Contact Us" : "166 भगवंत नगर · संपर्क करें"}
+                  {isEn ? "Get in Touch · Contact Us" : "जुड़े रहें · संपर्क करें"}
                 </Link>
               </li>
             </ul>

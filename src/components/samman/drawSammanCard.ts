@@ -258,7 +258,7 @@ export function drawSammanCard(ctx: CanvasRenderingContext2D, input: SammanCardI
   ctx.fillText(title, cx, 142);
 
   ctx.font = `600 23px ${sans}`;
-  const place = t("166 भगवंत नगर विधानसभा, उन्नाव", "Celebrating the Pride of Bhagwant Nagar");
+  const place = t("प्रतिभा और परिश्रम को सलाम", "Celebrating Talent and Hard Work");
   const placeHalf = ctx.measureText(place).width / 2;
   ctx.fillStyle = "rgba(253, 246, 230, 0.85)";
   ctx.fillText(place, cx, 188);
@@ -360,7 +360,7 @@ export function drawSammanCard(ctx: CanvasRenderingContext2D, input: SammanCardI
   ctx.fillStyle = "#FFFFFF";
   ctx.fillText(displayName, x, 816);
 
-  const subText = [village.trim() || t("ग्राम / क्षेत्र, भगवंत नगर", "Your Village, Bhagwant Nagar"), guardianOrOrg.trim()]
+  const subText = [village.trim() || t("ग्राम / शहर, ज़िला", "Your Village or City, District"), guardianOrOrg.trim()]
     .filter(Boolean)
     .join(" · ");
   const subSize = fitText(ctx, subText, 25, 17, colW - 34, (s) => `500 ${s}px ${sans}`);
@@ -397,5 +397,5 @@ export function drawSammanCard(ctx: CanvasRenderingContext2D, input: SammanCardI
   ctx.fillText(t("राजन त्रिवेदी", "Rajan Trivedi"), sx, 1248);
   ctx.font = `600 21px ${sans}`;
   ctx.fillStyle = CHAMPAGNE_LIGHT;
-  ctx.fillText(t("समाजवादी पार्टी, 166 भगवंत नगर", "Samajwadi Party, 166 Bhagwant Nagar"), sx, 1286);
+  ctx.fillText(t("समाजवादी पार्टी", "Samajwadi Party"), sx, 1286);
 }

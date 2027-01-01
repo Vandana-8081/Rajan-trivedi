@@ -76,8 +76,8 @@ export default function ConnectSection() {
           </div>
           <p className="leading-8 text-white/70">
             {isEn
-              ? "From village outreach and party meetings to tributes and cultural programmes: staying among the people, listening to them and raising the questions of Bhagwant Nagar."
-              : "गाँव के जनसंपर्क और संगठन बैठकों से लेकर श्रद्धांजलि सभा और सांस्कृतिक आयोजनों तक: लोगों के बीच रहना, उन्हें सुनना और भगवंत नगर के सवाल उठाना।"}
+              ? "From village outreach and party meetings to tributes and cultural programmes: staying among the people, listening to them and raising their questions."
+              : "गाँव के जनसंपर्क और संगठन बैठकों से लेकर श्रद्धांजलि सभा और सांस्कृतिक आयोजनों तक: लोगों के बीच रहना, उन्हें सुनना और उनके सवाल उठाना।"}
           </p>
           <div className="flex justify-end gap-3">
             <button type="button" onClick={() => move(-1)} aria-label={isEn ? "Previous" : "पिछला"} className={navButton}>

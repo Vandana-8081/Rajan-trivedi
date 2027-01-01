@@ -224,8 +224,8 @@ export function drawCard(ctx: CanvasRenderingContext2D, c: CardInput) {
   ctx.fillStyle = CREAM;
   ctx.font = sans(24);
   const area = isEn
-    ? "Warm wishes to every family of 166 Bhagwant Nagar"
-    : "166 भगवंत नगर विधानसभा क्षेत्र के सभी परिवारों को हार्दिक शुभकामनाएँ";
+    ? "Warm wishes to you and your family"
+    : "आपको और आपके पूरे परिवार को हार्दिक शुभकामनाएँ";
   for (const line of wrap(ctx, area, 390)) {
     ctx.fillText(line, 90, y);
     y += 36;
@@ -254,7 +254,7 @@ export function drawCard(ctx: CanvasRenderingContext2D, c: CardInput) {
   ctx.fillStyle = "#3d0a0f";
   ctx.font = serif(56);
   ctx.fillText(isEn ? "Rajan Trivedi" : "राजन त्रिवेदी", 753, 824);
-  const party = isEn ? "Samajwadi Party · 166 Bhagwant Nagar" : "समाजवादी पार्टी · 166 भगवंत नगर";
+  const party = isEn ? "Samajwadi Party" : "समाजवादी पार्टी";
   fit(ctx, party, 26, 460, (s) => sans(s, 600));
   ctx.fillText(party, 753, 866);
 

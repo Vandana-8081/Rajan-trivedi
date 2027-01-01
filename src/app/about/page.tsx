@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { Epilogue, Manrope, Noto_Sans_Devanagari } from "next/font/google";
-import { ArrowRight, Bike, ExternalLink, GraduationCap, HeartPulse, Sprout, Users } from "lucide-react";
+import { ArrowRight, Bike, ExternalLink, GraduationCap, Users } from "lucide-react";
 import { biographyData } from "@/data/biography";
 import { campaignsData } from "@/data/campaigns";
 import { homeData } from "@/data/home";
 import { siteConfig } from "@/data/siteConfig";
-import { visionData } from "@/data/vision2027";
 import { campaignsEn } from "@/components/public-life/content";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
@@ -24,7 +23,6 @@ const factsEn = [
   { label: "Name", value: "Rajan Trivedi" },
   { label: "Birthday", value: "6 June" },
   { label: "Native Village", value: "Village Sasan, Post Behta Bhawani, Tehsil Bighapur, Dist. Unnao" },
-  { label: "Assembly", value: "166 Bhagwant Nagar" },
   { label: "Party", value: "Samajwadi Party" },
   { label: "Education", value: "University of Lucknow" },
 ];
@@ -32,21 +30,15 @@ const factsEn = [
 const partyEn = [
   { title: "Netaji’s Legacy", description: "Inspired by the socialist tradition and footsteps of Shraddhey Mulayam Singh Yadav ji." },
   { title: "Shri Akhilesh Yadav’s Leadership", description: "Taking the National President’s rallies and messages live to every mobile in the region." },
-  { title: "Shri Shivpal Singh Yadav’s Guidance", description: "Strengthening the organisation across Buxar Dham and Bhagwant Nagar." },
+  { title: "Shri Shivpal Singh Yadav’s Guidance", description: "Strengthening the organisation under his mentorship." },
 ];
 
 const activities = [
   {
     titleHi: "डिजिटल व ज़मीनी सक्रियता की शुरुआत",
-    descHi: "सोशल मीडिया और क्षेत्रीय संवाद के माध्यम से समाजवादी पार्टी की नीतियों के प्रचार-प्रसार में सक्रिय भूमिका।",
+    descHi: "सोशल मीडिया और जनसंवाद के माध्यम से समाजवादी पार्टी की नीतियों के प्रचार-प्रसार में सक्रिय भूमिका।",
     titleEn: "Start of Digital and Grassroots Activism",
     descEn: "Active role in spreading Samajwadi Party policies through social media and grassroots outreach.",
-  },
-  {
-    titleHi: "क्षेत्रीय आधार, भगवंतनगर 166",
-    descHi: "उन्नाव ज़िले की भगवंतनगर विधानसभा के ग्राम ससान और बेहटा भवानी को अपनी मुख्य राजनीतिक कर्मभूमि बनाया।",
-    titleEn: "Regional Base in Bhagwant Nagar 166",
-    descEn: "Established Bhagwant Nagar Assembly, including Village Sasan and Behta Bhawani in Unnao, as his primary political base.",
   },
   {
     titleHi: "शिवपाल सिंह यादव की यात्रा का आयोजन",
@@ -59,31 +51,11 @@ const activities = [
 // Timeline date column, in the same order as `activities`
 const periods = [
   { hi: "2020", en: "2020" },
-  { hi: "आधार", en: "Base" },
   { hi: "2026", en: "2026" },
 ];
 
 // Photos for the three party cards, in order
 const partyPhotos = ["/images/party/netaji.jpg", "/images/party/akhilesh.jpg", "/images/party/shivpal.jpg"];
-
-// Same commitments as the Vision 2027 page
-const priorities = [
-  { id: "kisan", icon: Sprout, titleEn: "Agriculture & Sharda Canal", commitmentsEn: [
-    "Timely desilting of canals and minors before sowing with water reaching tail-end villages",
-    "Repair of faulty government tubewells and timely compensation for flood-damaged crops",
-    "Vegetable collection centers and cold storage in Bighapur-Sumerpur",
-  ] },
-  { id: "yuva", icon: GraduationCap, titleEn: "Youth, Education & Sports", commitmentsEn: [
-    "Completion of proposed stadiums in Sumerpur and Bighapur",
-    "Sports grounds in major gram panchayats and block-level libraries",
-    "Local skill training and employment fairs",
-  ] },
-  { id: "swasthya", icon: HeartPulse, titleEn: "Healthcare Upgrade", commitmentsEn: [
-    "Filling vacant doctor/staff posts and starting ultrasound & surgery services",
-    "Trauma care in Bighapur and women doctors at every CHC",
-    "Mobile health vans and regular camps for remote villages",
-  ] },
-];
 
 const wrap = "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8";
 const lift = "h-full transition duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none";
@@ -248,44 +220,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Vision & Priorities */}
-      <section className="bg-white py-14 sm:py-20">
-        <div className={wrap}>
-          <Reveal className="text-center">
-            <h2 className="font-serif text-3xl sm:text-5xl text-ink">
-              {isEn ? "Vision & " : "विज़न और "}
-              <span className="text-sp-green-dark">{isEn ? "Priorities" : "प्राथमिकताएँ"}</span>
-            </h2>
-            <p className="mt-3 !text-center text-ink-soft">
-              {isEn
-                ? "A vision born from Bhagwant Nagar’s real needs."
-                : "भगवंत नगर की ज़रूरतों से निकला विज़न।"}
-            </p>
-          </Reveal>
-          <div className="mt-10 grid md:grid-cols-3 gap-5">
-            {priorities.map(({ id, icon: Icon, titleEn, commitmentsEn }, i) => {
-              const pillar = visionData.pillars.find((p) => p.id === id)!;
-              return (
-                <Reveal key={id} delay={i * 120} className="h-full">
-                  <article
-                    className={`${lift} group flex flex-col rounded-2xl p-7 bg-gray-100 text-ink transition-all hover:bg-sp-red-dark hover:text-white hover:shadow-sp-red/30`}
-                  >
-                    <span className="grid w-12 h-12 place-items-center rounded-xl bg-white text-sp-green-dark transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white">
-                      <Icon aria-hidden className="w-6 h-6" />
-                    </span>
-                    <h3 className="mt-6 font-serif text-2xl">{isEn ? titleEn : pillar.title}</h3>
-                    <p className="mt-4 text-sm leading-relaxed">
-                      {isEn ? `${commitmentsEn.join(". ")}.` : `${pillar.commitments.join("। ")}।`}
-                    </p>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Public Engagement */}
+      {/* 3. Public Engagement */}
       <section className="surface-ivory py-14 sm:py-20">
         <div className={wrap}>
           <Reveal>
