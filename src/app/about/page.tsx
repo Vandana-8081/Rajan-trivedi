@@ -25,6 +25,7 @@ const factsEn = [
   { label: "Native Village", value: "Village Sasan, Post Behta Bhawani, Tehsil Bighapur, Dist. Unnao" },
   { label: "Party", value: "Samajwadi Party" },
   { label: "Education", value: "University of Lucknow" },
+  { label: "Languages", value: "Hindi, English" },
 ];
 
 const partyEn = [

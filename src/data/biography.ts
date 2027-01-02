@@ -18,6 +18,7 @@ export const biographyData = {
     { label: "पैतृक गाँव", value: "ग्राम ससान, पोस्ट बेहटा भवानी, तहसील बीघापुर, ज़िला उन्नाव" },
     { label: "दल", value: "समाजवादी पार्टी" },
     { label: "शिक्षा", value: "लखनऊ विश्वविद्यालय" },
+    { label: "भाषाएँ", value: "हिंदी, अंग्रेज़ी" },
   ] as QuickFact[],
   ideology: {
     heading: "शिक्षा और वैचारिक नींव",
