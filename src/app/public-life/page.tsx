@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, MapPin, Megaphone, MessageCircleMore, Users } from "lucide-react";
+import PhotoSlider from "@/components/public-life/PhotoSlider";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
 
@@ -50,25 +51,6 @@ export default function PublicLifePage() {
       color: "text-sp-red-dark",
       title: t("संगठन", "Organise"),
       text: t("पीडीए और संविधान के संकल्प के साथ कार्यकर्ताओं को हर गाँव तक जोड़ना।", "Bringing workers together in every village around the PDA and the Constitution."),
-    },
-  ];
-
-  // Newest first
-  const events = [
-    {
-      year: "2024",
-      title: t("बागेश्वर धाम सरकार का स्वागत", "Welcoming Bageshwar Dham Sarkar"),
-      text: t("20 मार्च 2024 को लखनऊ आगमन पर बागेश्वर धाम सरकार का स्वागत-अभिनंदन।", "Welcome and greetings on Bageshwar Dham Sarkar’s arrival in Lucknow on 20 March 2024."),
-    },
-    {
-      year: "2024",
-      title: t("चुनाव कार्यालय का उद्घाटन", "Election Office Opening"),
-      text: t("29 फ़रवरी 2024 को लखनऊ में श्री रविदास मेहरोत्रा के चुनाव कार्यालय के उद्घाटन समारोह में सहभागिता।", "Took part in the opening of Shri Ravidas Mehrotra’s campaign office in Lucknow on 29 February 2024."),
-    },
-    {
-      year: "2020–24",
-      title: t("लोकतंत्र, संविधान और महिला सम्मान का संघर्ष", "Democracy, the Constitution and women’s dignity"),
-      text: t("लोकसभा चुनाव 2024 में गठबंधन के समर्थन से लेकर महिला सुरक्षा व किसान न्याय के सत्याग्रह तक सक्रिय भूमिका।", "An active role, from supporting the alliance in the 2024 Lok Sabha election to satyagrahas for women’s safety and justice for farmers."),
     },
   ];
 
@@ -192,27 +174,9 @@ export default function PublicLifePage() {
         </div>
       </section>
 
-      {/* Events by year */}
+      {/* Group photo slider */}
       <section className="py-14 lg:py-20">
-        <div className={wrap}>
-          <Reveal className="grid gap-5 pb-10 lg:grid-cols-2 lg:items-end lg:gap-16">
-            <h2 className={`${heading} !text-sp-red`}>{t("जनसंपर्क और आयोजन", "Outreach and events")}</h2>
-            <p className={body}>{t("स्वागत-अभिनंदन, चुनावी सहभागिता और जनसंघर्ष के कुछ पड़ाव।", "Moments of welcome, election participation and struggle.")}</p>
-          </Reveal>
-          <ul className="border-t border-line">
-            {events.map((event) => (
-              <li key={event.title} className="border-b border-line">
-                <Reveal className="grid gap-3 py-8 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6">
-                  <p className="text-left font-serif text-4xl font-bold text-sp-red lg:text-5xl">{event.year}</p>
-                  <div>
-                    <h3 className="text-left font-serif text-2xl font-bold leading-snug text-ink">{event.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-ink-soft">{event.text}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <PhotoSlider />
       </section>
 
       {/* Closing card */}
