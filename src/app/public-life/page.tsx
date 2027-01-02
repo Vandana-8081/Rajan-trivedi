@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, MapPin, Megaphone, MessageCircleMore, Users } from "lucide-react";
+import { ArrowRight, Megaphone, MessageCircleMore, Users } from "lucide-react";
 import PhotoSlider from "@/components/public-life/PhotoSlider";
 import { useLanguage } from "@/context/LanguageContext";
 import { Reveal } from "@/components/home/motion";
@@ -185,8 +185,7 @@ export default function PublicLifePage() {
           <div className="grid overflow-hidden rounded-3xl border border-line bg-cream shadow-lg lg:grid-cols-[1.4fr_1fr]">
             <Photo src="/images/padyatra-road.jpg" alt={t("पदयात्रा में कार्यकर्ताओं का जोश", "Workers on a foot march")} className="min-h-[300px] !rounded-none !shadow-none lg:min-h-[470px]" />
             <Reveal className="flex flex-col justify-center p-7 sm:p-10">
-              <MapPin className="h-6 w-6 text-sp-green-dark" />
-              <h2 className="mt-5 text-left font-serif text-3xl font-bold !leading-[1.3] text-ink sm:text-4xl">
+              <h2 className="text-left font-serif text-3xl font-bold !leading-[1.3] text-ink sm:text-4xl">
                 {t("गाँव से नौजवानों तक लगातार जनसंपर्क", "Steady contact, from villages to the young")}
               </h2>
               <p className={`${body} mt-5 text-sm`}>
