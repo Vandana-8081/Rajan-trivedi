@@ -1,39 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { LoopTrack, useLoop } from "@/components/home/loop";
 
-// मोबाइल / खड़ी स्क्रीन पर सिर्फ़ पहली स्लाइड, desktop पर सभी चार
+// मोबाइल / खड़ी स्क्रीन पर banner के लंबे version दिखते हैं
 const TALL = "(max-aspect-ratio: 1/1)";
-const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 export default function HeroSlider() {
-  const [count, setCount] = useState(4);
-
-  useEffect(() => {
-    const query = window.matchMedia(TALL);
-    const update = () => setCount(query.matches ? 1 : 4);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-
-  // गिनती बदलने पर स्लाइडर पहली स्लाइड से दोबारा शुरू हो
-  return <Slider key={count} count={count} />;
-}
-
-function Slider({ count }: { count: number }) {
   const { lang } = useLanguage();
   const isEn = lang === "en";
-  const loop = useLoop(count, count > 1 ? 7000 : 2 ** 31 - 1, false);
-  const slides = Array.from({ length: count }, (_, i) => i);
+  const loop = useLoop(4, 7000, false);
 
   return (
     <section className="relative surface-cream overflow-hidden min-h-[520px] h-[calc(100svh-64px)] lg:h-[calc(100svh-72px)] [@media(max-aspect-ratio:3/4)]:h-[177.68vw] [@media(min-aspect-ratio:1001/1000)]:!min-h-0 [@media(min-aspect-ratio:1001/1000)]:!h-[calc(100svh-78px)] flex flex-col justify-between">
       <LoopTrack
-        items={slides}
+        items={[0, 1, 2, 3]}
         loop={loop}
         className="absolute inset-0 [--w:100%]"
         render={(slide, _index, copy) => {
@@ -55,10 +37,9 @@ function Slider({ count }: { count: number }) {
             )}
             {slide >= 1 && (
               <picture>
-                {/* मोबाइल पर ये banner download भी न हों */}
-                <source media={TALL} srcSet={BLANK} />
+                <source media={TALL} srcSet={`/images/hero-tall-${slide + 2}.jpg`} />
                 <img
-                  src={`/images/hero-slide${slide + 2}.jpg?v=19`}
+                  src={`/images/hero-slide${slide + 2}.jpg?v=20`}
                   alt={
                     isEn
                       ? `Rajan Trivedi with ${["Akhilesh Yadav", "Mulayam Singh Yadav", "Shivpal Singh Yadav"][slide - 1]}`
@@ -97,9 +78,6 @@ function Slider({ count }: { count: number }) {
         }}
       />
 
-      {/* एक ही स्लाइड हो तो तीर और बिंदु न दिखें */}
-      {count > 1 && (
-        <>
       {/* Carousel Controls */}
       <button
         type="button"
@@ -120,7 +98,7 @@ function Slider({ count }: { count: number }) {
 
       {/* Dots */}
       <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center gap-2 pb-4">
-        {slides.map((idx) => (
+        {[0, 1, 2, 3].map((idx) => (
           <button
             key={idx}
             type="button"
@@ -132,8 +110,6 @@ function Slider({ count }: { count: number }) {
           />
         ))}
       </div>
-        </>
-      )}
 
     </section>
   );

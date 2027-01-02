@@ -247,8 +247,7 @@ export default function AboutPage() {
               {[yatra, paper].map((item, i) => (
                 <Reveal key={item.title} delay={200 + i * 100}>
                   <article className={`${lift} rounded-2xl border-b-4 bg-white p-5 ${i ? "border-sp-green" : "border-sp-red"}`}>
-                    <p className="text-left text-xs font-bold text-sp-crimson">{item.date}</p>
-                    <h3 className="mt-2 font-serif text-xl text-ink">{item.title}</h3>
+                    <h3 className="font-serif text-xl text-ink">{item.title}</h3>
                     <p className="mt-2 text-sm text-ink-soft">{item.summary}</p>
                   </article>
                 </Reveal>

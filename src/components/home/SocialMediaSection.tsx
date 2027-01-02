@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import { mediaData } from "@/data/media";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 import type { SocialFeed } from "@/types/social";
+
+// Token के बिना दिखने वाली Facebook posts: नई post दिखानी हो तो उसका link सबसे ऊपर जोड़ें
+const facebookVideos = [
+  "https://www.facebook.com/Rajantrivedii/videos/1209721118283101/",
+  "https://www.facebook.com/Rajantrivedii/videos/1589616853190642/",
+  "https://www.facebook.com/reel/1877744110035941/",
+];
 
 export default function SocialMediaSection() {
   const { lang } = useLanguage();
@@ -33,23 +39,31 @@ export default function SocialMediaSection() {
     };
   }, []);
 
-  const fbItems = feed?.facebook?.length
-    ? feed.facebook.map((p) => ({
-        url: p.url,
-        title: p.text || (isEn ? "Facebook post" : "Facebook पोस्ट"),
-        meta: new Date(p.date).toLocaleDateString(isEn ? "en-IN" : "hi-IN", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        }),
-        image: p.image,
-      }))
-    : mediaData.videos.slice(0, 4).map((v) => ({
-        url: v.url,
-        title: v.title,
-        meta: `${v.date} · ${v.views}`,
-        image: undefined as string | undefined,
-      }));
+  // Facebook का embed तय चौड़ाई माँगता है, इसलिए card की चौड़ाई नापते हैं
+  const listRef = useRef<HTMLDivElement>(null);
+  const [embedWidth, setEmbedWidth] = useState(0);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const measure = () => setEmbedWidth(Math.min(500, Math.floor(el.clientWidth)));
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    measure();
+    return () => observer.disconnect();
+  }, [feed]);
+
+  // Token लगा हो तो ताज़ा posts अपने आप, वरना ऊपर दिए links
+  const fbItems = (feed?.facebook ?? []).map((p) => ({
+    url: p.url,
+    title: p.text || (isEn ? "Facebook post" : "Facebook पोस्ट"),
+    meta: new Date(p.date).toLocaleDateString(isEn ? "en-IN" : "hi-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }),
+    image: p.image,
+  }));
 
   return (
     <section className="surface-cream py-16 sm:py-20 border-t border-line">
@@ -89,15 +103,25 @@ export default function SocialMediaSection() {
             </div>
 
             <div className="p-4 flex-1 flex flex-col gap-3">
-              <iframe
-                title="Rajan Trivedi Facebook Header"
-                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FRajantrivedii&tabs=&width=420&height=130&small_header=false&adapt_container_width=true&hide_cover=true&show_facepile=false"
-                className="w-full h-[130px] shrink-0 border-0 overflow-hidden"
-                loading="lazy"
-                scrolling="no"
-              />
-
-              <div className="flex-1 flex flex-col justify-between divide-y divide-line border-t border-line pt-2">
+              {fbItems.length === 0 ? (
+                <div ref={listRef} className="h-[500px] overflow-y-auto overflow-x-hidden space-y-3">
+                  {embedWidth > 0 &&
+                    facebookVideos.map((link) => (
+                      <iframe
+                        key={link}
+                        title="Rajan Trivedi Facebook post"
+                        src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(link)}&width=${embedWidth}&show_text=true`}
+                        width={embedWidth}
+                        height={Math.round(embedWidth * 0.573) + 125}
+                        className="block mx-auto border-0"
+                        allow="encrypted-media; picture-in-picture; web-share"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    ))}
+                </div>
+              ) : (
+              <div className="flex-1 flex flex-col justify-between divide-y divide-line">
                 {fbItems.map((post) => (
                   <a
                     key={post.url}
@@ -124,6 +148,7 @@ export default function SocialMediaSection() {
                   </a>
                 ))}
               </div>
+              )}
             </div>
           </div>
 

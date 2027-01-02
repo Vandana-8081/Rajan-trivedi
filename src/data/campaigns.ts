@@ -22,7 +22,7 @@ export const campaignsData = {
         "महिलाओं को ₹40,000 वार्षिक आर्थिक सहायता",
       ],
       objective: "हर परिवार तक पार्टी के वादे और पीडीए की भागीदारी का भरोसा पहुँचाना।",
-      image: "/images/jansampark-bench.jpg",
+      image: "/images/pranpatra-jeep.jpg",
     },
     {
       id: "voter-list",
