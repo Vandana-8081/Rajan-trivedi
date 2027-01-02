@@ -71,7 +71,7 @@ export default function ConnectSection() {
         <Reveal className="grid gap-6 border-b border-white/25 pb-10 lg:grid-cols-[1fr_1fr_auto] lg:items-end lg:gap-10">
           <div>
             <h2 className="text-left font-serif text-3xl font-bold !leading-[1.3] !text-white sm:text-5xl">
-              {isEn ? "Connected to the people, committed to the area" : "जनता से जुड़ाव, क्षेत्र के विकास का संकल्प"}
+              {isEn ? "Service is our identity, people are our family" : "सेवा ही पहचान, जनता ही परिवार"}
             </h2>
           </div>
           <p className="leading-8 text-white/70">

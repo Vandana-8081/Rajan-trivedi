@@ -29,7 +29,7 @@ const factsEn = [
 
 const partyEn = [
   { title: "Netaji’s Legacy", description: "Inspired by the socialist tradition and footsteps of Shraddhey Mulayam Singh Yadav ji." },
-  { title: "Shri Akhilesh Yadav’s Leadership", description: "Taking the National President’s rallies and messages live to every mobile in the region." },
+  { title: "Shri Akhilesh Yadav’s Leadership", description: "Strengthening the organisation under the leadership of the National President and carrying socialist values to every section of society across the state." },
   { title: "Shri Shivpal Singh Yadav’s Guidance", description: "Strengthening the organisation under his mentorship." },
 ];
 
